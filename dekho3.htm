@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy: Social Edition (Options 31-45)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Outfit:wght@300;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- SOCIAL LAYOUT ENGINE --- */
+        body { margin: 0; padding-top: 100px; transition: all 0.3s; min-height: 100vh; background: #f0f2f5; }
+        #switcher { position: fixed; top: 0; left: 0; right: 0; background: #1a1a1a; padding: 10px; z-index: 1000; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+        .t-btn { padding: 5px 10px; font-size: 11px; cursor: pointer; border: none; border-radius: 4px; background: #333; color: #fff; }
+        
+        /* Main Social Structure */
+        .layout { display: grid; grid-template-columns: 250px 1fr 300px; gap: 20px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .sidebar, .widgets { position: sticky; top: 120px; height: fit-content; }
+        .feed { display: flex; flex-direction: column; gap: 20px; }
+        .post { padding: 20px; border-radius: 12px; }
+        .user-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .avatar { width: 45px; height: 45px; border-radius: 50%; background: #ccc; }
+
+        /* --- THEMES 31 - 45 (Social Specialist) --- */
+
+        /* 31. Blue Pro (The Classic LinkedIn-ish) */
+        body.t-31 { background: #f3f2ef; color: #000; font-family: 'Segoe UI', sans-serif; }
+        .t-31 .post { background: white; border: 1px solid #e0e0e0; }
+        .t-31 .btn { background: #0a66c2; color: white; border-radius: 20px; border: none; padding: 8px 16px; font-weight: 600; }
+
+        /* 32. Dark Mode Social (Discord Vibe) */
+        body.t-32 { background: #36393f; color: #dcddde; font-family: 'Inter', sans-serif; }
+        .t-32 .post { background: #2f3136; }
+        .t-32 .avatar { background: #5865f2; }
+        .t-32 .btn { background: #3ba55d; color: white; border: none; border-radius: 4px; padding: 8px; }
+
+        /* 33. Glass Networking (Translucent) */
+        body.t-33 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .t-33 .post { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+        .t-33 .btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid white; border-radius: 8px; }
+
+        /* 34. Minimalist Studio (Apple Style) */
+        body.t-34 { background: #fff; color: #1d1d1f; font-family: 'Plus Jakarta Sans'; }
+        .t-34 .post { background: #fbfbfd; border-radius: 20px; }
+        .t-34 .btn { background: #000; color: #fff; border-radius: 50px; border: none; padding: 10px 20px; }
+
+        /* 35. Neo-Brutalist Social (Bold Borders) */
+        body.t-35 { background: #f0f0f0; color: #000; font-family: 'Space Mono'; }
+        .t-35 .post { background: #fff; border: 3px solid #000; box-shadow: 8px 8px 0px #ff0055; border-radius: 0; }
+        .t-35 .btn { background: #000; color: #fff; border: none; font-weight: 900; }
+
+        /* 36. Ocean Depth (Teal Dark) */
+        body.t-36 { background: #011627; color: #d6deeb; }
+        .t-36 .post { background: #0b2942; border-bottom: 3px solid #7fdbca; }
+        .t-36 .btn { background: #7fdbca; color: #011627; border: none; font-weight: bold; }
+
+        /* 37. Paper & Ink (Writer Vibe) */
+        body.t-37 { background: #f4f1ea; color: #2c2c2c; font-family: Georgia, serif; }
+        .t-37 .post { background: #fff; border: 1px solid #dcdcdc; border-radius: 0; box-shadow: 2px 2px 5px rgba(0,0,0,0.05); }
+        .t-37 .btn { background: #2c2c2c; color: #fff; border: none; font-family: serif; font-style: italic; }
+
+        /* 38. Electric Purple (Start-up Vibe) */
+        body.t-38 { background: #09090b; color: #fafafa; font-family: 'Plus Jakarta Sans'; }
+        .t-38 .post { background: #18181b; border: 1px solid #27272a; border-radius: 12px; }
+        .t-38 .btn { background: #a855f7; color: white; border: none; box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
+
+        /* 39. Soft Matcha (Green/Zen) */
+        body.t-39 { background: #f3f4f0; color: #3d4a3d; }
+        .t-39 .post { background: #fff; border-radius: 24px; border: 1px solid #e0e5da; }
+        .t-39 .btn { background: #7c8a71; color: #fff; border-radius: 12px; border: none; }
+
+        /* 40. High Contrast Cyber (Yellow/Black) */
+        body.t-40 { background: #000; color: #fff; font-family: 'JetBrains Mono'; }
+        .t-40 .post { border: 1px solid #fff200; background: #111; }
+        .t-40 .btn { background: #fff200; color: #000; border: none; font-weight: bold; }
+
+        /* 41. Claymorphism (Soft/3D) */
+        body.t-41 { background: #e0e5ec; color: #444; }
+        .t-41 .post { background: #e0e5ec; border-radius: 30px; box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff; }
+        .t-41 .btn { background: #e0e5ec; border-radius: 15px; box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px #ffffff; border: none; color: #666; }
+
+        /* 42. Terminal Social (Hacker style) */
+        body.t-42 { background: #0d0d0d; color: #00ff00; font-family: 'Courier New', Courier, monospace; }
+        .t-42 .post { border: 1px solid #00ff00; background: #000; }
+        .t-42 .btn { background: #00ff00; color: #000; border: none; }
+
+        /* 43. Sunset Gradient (Warm) */
+        body.t-43 { background: #fff5f5; color: #702459; }
+        .t-43 .post { background: white; border-top: 5px solid #ff8c42; box-shadow: 0 4px 20px rgba(255, 140, 66, 0.1); }
+        .t-43 .btn { background: linear-gradient(to right, #ff8c42, #ff3c5f); color: white; border: none; border-radius: 5px; }
+
+        /* 44. Retro Corporate (90s Office) */
+        body.t-44 { background: #c0c0c0; color: #000; }
+        .t-44 .post { background: #fff; border: 2px solid #808080; border-radius: 0; box-shadow: 2px 2px 0px #fff inset; }
+        .t-44 .btn { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; padding: 2px 10px; }
+
+        /* 45. Midnight Gold (Sleek) */
+        body.t-45 { background: #111; color: #d4af37; font-family: 'Outfit'; }
+        .t-45 .post { background: #1a1a1a; border: 1px solid #d4af37; }
+        .t-45 .btn { background: #d4af37; color: #000; border: none; font-weight: bold; }
+
+    </style>
+</head>
+<body class="t-31">
+
+    <div id="switcher">
+        <button class="t-btn" onclick="setT(31)">31. LinkedIn Pro</button>
+        <button class="t-btn" onclick="setT(32)">32. Discord Dark</button>
+        <button class="t-btn" onclick="setT(33)">33. Glass</button>
+        <button class="t-btn" onclick="setT(34)">34. Apple Minimal</button>
+        <button class="t-btn" onclick="setT(35)">35. Neo-Brutalist</button>
+        <button class="t-btn" onclick="setT(36)">36. Ocean</button>
+        <button class="t-btn" onclick="setT(37)">37. Paper</button>
+        <button class="t-btn" onclick="setT(38)">38. Startup Purple</button>
+        <button class="t-btn" onclick="setT(39)">39. Zen Matcha</button>
+        <button class="t-btn" onclick="setT(40)">40. Cyber Yellow</button>
+        <button class="t-btn" onclick="setT(41)">41. Claymorphism</button>
+        <button class="t-btn" onclick="setT(42)">42. Terminal</button>
+        <button class="t-btn" onclick="setT(43)">43. Sunset</button>
+        <button class="t-btn" onclick="setT(44)">44. 90s Office</button>
+        <button class="t-btn" onclick="setT(45)">45. Luxury Gold</button>
+    </div>
+
+    <div class="layout">
+        <div class="sidebar">
+            <div class="post" style="text-align: center;">
+                <div class="avatar" style="margin: 0 auto 10px; width: 80px; height: 80px;"></div>
+                <h3>Alex Johnson</h3>
+                <p style="font-size: 12px;">Computer Science Junior</p>
+                <hr style="opacity: 0.2;">
+                <p style="font-size: 11px; text-align: left;">Connections: 142<br>Projects: 12</p>
+            </div>
+        </div>
+
+        <div class="feed">
+            <div class="post">
+                <div class="user-bar">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>Sarah Chen</strong><br>
+                        <small>Seeking Backend Developer</small>
+                    </div>
+                </div>
+                <p>Hey everyone! I'm starting a new project called "StudyStream" to help students co-work over video. Looking for someone with Node.js experience!</p>
+                <button class="btn">View Project</button>
+                <button class="btn" style="background:transparent; color: inherit; border: 1px solid currentColor;">Connect</button>
+            </div>
+
+            <div class="post">
+                <div class="user-bar">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>Build Buddy Team</strong><br>
+                        <small>Featured Project</small>
+                    </div>
+                </div>
+                <p>Check out the "Eco-Campus" initiative. They just recruited 3 new designers today! There's still 1 spot left for a Researcher.</p>
+                <button class="btn">Apply Now</button>
+            </div>
+        </div>
+
+        <div class="widgets">
+            <div class="post">
+                <h4>Trending Projects</h4>
+                <ul style="padding-left: 15px; font-size: 13px;">
+                    <li>#AIStudyBuddy</li>
+                    <li>#CampusHack2026</li>
+                    <li>#GreenCode</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setT(n) {
+            document.body.className = 't-' + n;
+        }
+    </script>
+</body>
+</html>

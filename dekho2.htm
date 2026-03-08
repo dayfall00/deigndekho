@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy: Theme Pack 2.0 (Options 16-30)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@400;700&family=JetBrains+Mono&family=Montserrat:wght@900&family=Quicksand:wght@500&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE SWITCHER --- */
+        body { margin: 0; padding-top: 100px; transition: all 0.4s ease; min-height: 100vh; overflow-x: hidden; }
+        #switcher { position: fixed; top: 0; left: 0; right: 0; background: #000; padding: 12px; z-index: 999; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; border-bottom: 2px solid #444; }
+        button { padding: 6px; font-size: 11px; cursor: pointer; border: 1px solid #666; background: #222; color: #fff; border-radius: 3px; }
+        button:hover { background: #444; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { padding: 2rem; transition: transform 0.2s ease; position: relative; }
+
+        /* --- THEME DEFINITIONS (16 - 30) --- */
+
+        /* 16. Bauhaus (Primary Colors/Geometric) */
+        body.t-16 { background: #fdf6e3; color: #111; font-family: 'DM Sans'; }
+        .t-16 .card { background: white; border: 3px solid #ff0000; border-radius: 0; box-shadow: 10px 10px 0px #0000ff; }
+        .t-16 h1 { color: #ffce00; text-transform: uppercase; font-size: 4rem; }
+
+        /* 17. Vaporwave (Pink/Purple/Retro) */
+        body.t-17 { background: #ff71ce; color: #fff; font-family: 'VT323', monospace; background: linear-gradient(#ff71ce, #01cdfe); }
+        .t-17 .card { background: rgba(5, 255, 161, 0.2); border: 2px solid #b967ff; text-shadow: 2px 2px #ff71ce; }
+        .t-17 .btn { background: #fffb96; color: #000; border: none; padding: 10px; width: 100%; }
+
+        /* 18. Apple-ish (Clean/Thin/Gray) */
+        body.t-18 { background: #fbfbfd; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .t-18 .card { background: rgba(255,255,255,0.7); border-radius: 18px; box-shadow: 0 4px 30px rgba(0,0,0,0.05); border: 1px solid #d2d2d7; }
+        .t-18 .btn { background: #0071e3; color: white; border-radius: 20px; border: none; padding: 8px 16px; }
+
+        /* 19. Pencil Sketch (Hand-drawn) */
+        body.t-19 { background: #fff; color: #333; font-family: 'Quicksand'; }
+        .t-19 .card { border: 2px solid #333; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; }
+        .t-19 .btn { border: 1px solid black; background: none; text-decoration: underline; }
+
+        /* 20. Code Editor (Monokai Dark) */
+        body.t-20 { background: #272822; color: #f8f8f2; font-family: 'JetBrains Mono', monospace; }
+        .t-20 .card { border-left: 4px solid #a6e22e; background: #1e1f1c; }
+        .t-20 h3 { color: #66d9ef; }
+        .t-20 .btn { color: #ae81ff; background: transparent; border: 1px solid #ae81ff; }
+
+        /* 21. Neon Racing (Red/Black/Fast) */
+        body.t-21 { background: #000; color: #fff; font-family: 'Montserrat'; }
+        .t-21 .card { border: 1px solid #ff0000; border-top: 10px solid #ff0000; background: #111; skew: -5deg; }
+        .t-21 .btn { background: #ff0000; color: #fff; border: none; font-style: italic; font-weight: 900; }
+
+        /* 22. Coffee Shop (Cream/Brown/Earth) */
+        body.t-22 { background: #3c2a21; color: #e5e5e5; font-family: 'DM Sans'; }
+        .t-22 .card { background: #1a120b; border: 1px solid #d5cea3; border-radius: 10px; }
+        .t-22 h3 { color: #d5cea3; }
+        .t-22 .btn { background: #d5cea3; color: #3c2a21; border: none; border-radius: 5px; }
+
+        /* 23. Solarized (Low Fatigue) */
+        body.t-23 { background: #002b36; color: #839496; font-family: 'Inter'; }
+        .t-23 .card { background: #073642; border: 1px solid #586e75; }
+        .t-23 h3 { color: #b58900; }
+        .t-23 .btn { background: #268bd2; color: #eee; border: none; }
+
+        /* 24. Bubblegum (Pink/White/Round) */
+        body.t-24 { background: #fff0f5; color: #d63384; font-family: 'Quicksand'; }
+        .t-24 .card { background: white; border-radius: 50px; border: 3px solid #fbcfe8; box-shadow: 0 10px 0 #fbcfe8; }
+        .t-24 .btn { background: #ec4899; color: white; border-radius: 50px; border: none; }
+
+        /* 25. Concrete (Gray/Heavy/Bold) */
+        body.t-25 { background: #d1d5db; color: #111; font-family: 'Montserrat'; }
+        .t-25 .card { background: #9ca3af; border: 10px solid #374151; border-radius: 0; }
+        .t-25 .btn { background: #111; color: #fff; border: none; text-transform: uppercase; }
+
+        /* 26. Victorian (Fancy/Serif) */
+        body.t-26 { background: #2d1b24; color: #fdf0d5; font-family: 'Abril Fatface', serif; }
+        .t-26 .card { border: 2px double #c1121f; padding: 30px; }
+        .t-26 .btn { border: 1px solid #fdf0d5; background: #c1121f; color: #fdf0d5; font-family: serif; }
+
+        /* 27. Lavender Mist (Soft Dark) */
+        body.t-27 { background: #1a1625; color: #c3b1e1; font-family: 'Inter'; }
+        .t-27 .card { background: #2d263f; border-radius: 20px; box-shadow: 0 0 20px rgba(195, 177, 225, 0.1); }
+        .t-27 .btn { background: #7c5dfa; color: white; border: none; border-radius: 12px; }
+
+        /* 28. Blueprint (Technical/Architect) */
+        body.t-28 { background: #0047ab; color: #fff; font-family: 'Space Mono'; background-image: radial-gradient(#ffffff22 1px, transparent 1px); background-size: 20px 20px; }
+        .t-28 .card { border: 1px solid #fff; background: rgba(0,0,0,0.2); }
+        .t-28 .btn { background: #fff; color: #0047ab; border: none; font-weight: bold; }
+
+        /* 29. Hacker News (90s Minimalism) */
+        body.t-29 { background: #f6f6ef; color: #000; font-family: Verdana, sans-serif; }
+        .t-29 .card { background: transparent; border: none; padding: 10px 0; border-bottom: 1px solid #ff6600; border-radius: 0; }
+        .t-29 h3 { font-size: 14px; margin: 0; }
+        .t-29 .btn { font-size: 11px; background: none; border: none; text-decoration: underline; color: #828282; cursor: pointer; }
+
+        /* 30. Gold Rush (Black & Shiny) */
+        body.t-30 { background: #000; color: #fff; font-family: 'Inter'; }
+        .t-30 .card { background: linear-gradient(145deg, #111, #222); border: 1px solid #d4af37; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+        .t-30 h3 { color: #d4af37; }
+        .t-30 .btn { background: #d4af37; color: #000; border: none; font-weight: bold; }
+
+    </style>
+</head>
+<body class="t-16">
+
+    <div id="switcher">
+        <button onclick="setT(16)">16. Bauhaus</button>
+        <button onclick="setT(17)">17. Vaporwave</button>
+        <button onclick="setT(18)">18. Apple-ish</button>
+        <button onclick="setT(19)">19. Sketch</button>
+        <button onclick="setT(20)">20. Code</button>
+        <button onclick="setT(21)">21. Racing</button>
+        <button onclick="setT(22)">22. Coffee</button>
+        <button onclick="setT(23)">23. Solarized</button>
+        <button onclick="setT(24)">24. Bubblegum</button>
+        <button onclick="setT(25)">25. Concrete</button>
+        <button onclick="setT(26)">26. Victorian</button>
+        <button onclick="setT(27)">27. Lavender</button>
+        <button onclick="setT(28)">28. Blueprint</button>
+        <button onclick="setT(29)">29. HN News</button>
+        <button onclick="setT(30)">30. Gold Rush</button>
+    </div>
+
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 50px;">
+            <h1>Build Buddy</h1>
+            <p>Where your next project starts.</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h3>The Mars Rover Project</h3>
+                <p>Building a remote-controlled rover for the campus science fair. Looking for an Electrical Engineer.</p>
+                <button class="btn">Apply to Team</button>
+            </div>
+            <div class="card">
+                <h3>Campus Ghost Hunter App</h3>
+                <p>An AR app to find local legends around the library. Need a creative writer and Unity dev.</p>
+                <button class="btn">Apply to Team</button>
+            </div>
+            <div class="card">
+                <h3>Social Credit System</h3>
+                <p>A fun way for roommates to track chores and trade points. Looking for a Backend specialist.</p>
+                <button class="btn">Apply to Team</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setT(n) {
+            document.body.className = 't-' + n;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy: 15 Design Themes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:ital@1&family=Space+Mono&family=Outfit:wght@400;600&family=Bebas+Neue&family=Courier+Prime&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL & SWITCHER STYLES --- */
+        :root { --transition: all 0.3s ease; }
+        body { margin: 0; padding-top: 80px; transition: var(--transition); min-height: 100vh; }
+        #selector-panel { position: fixed; top: 0; left: 0; right: 0; background: #111; padding: 10px; z-index: 1000; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; border-bottom: 2px solid #333; }
+        .t-btn { padding: 6px 12px; border: 1px solid #444; border-radius: 4px; cursor: pointer; font-size: 12px; background: #222; color: #eee; }
+        .t-btn:hover { background: #444; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { padding: 25px; border-radius: 12px; transition: var(--transition); position: relative; }
+        
+        /* --- THEME DEFINITIONS --- */
+
+        /* 1. Cyberpunk (Neon/Dark) */
+        body.t-1 { background: #050505; color: #00ff41; font-family: 'Space Mono', monospace; }
+        .t-1 .card { border: 1px solid #00ff41; box-shadow: 5px 5px 0px #00ff41; background: #000; }
+        .t-1 .btn { background: #00ff41; color: #000; font-weight: bold; border: none; padding: 10px; cursor: pointer; }
+
+        /* 2. Soft Pastel (Friendly/Calm) */
+        body.t-2 { background: #fff5f5; color: #6b46c1; font-family: 'Outfit', sans-serif; }
+        .t-2 .card { background: white; border-radius: 30px; border: 4px solid #fed7e2; color: #4a5568; }
+        .t-2 .btn { background: #fbb6ce; color: #fff; border-radius: 20px; border: none; padding: 10px 20px; }
+
+        /* 3. Terminal (Retro Hacker) */
+        body.t-3 { background: #1a1a1a; color: #aaa; font-family: 'Courier Prime', monospace; }
+        .t-3 .card { border: 1px dashed #555; background: #111; }
+        .t-3 .btn { color: #fff; background: transparent; border: 1px solid #fff; }
+        .t-3 h3::before { content: "> "; }
+
+        /* 4. Glassmorphism (Modern iOS style) */
+        body.t-4 { background: linear-gradient(45deg, #667eea, #764ba2); color: white; font-family: 'Inter'; }
+        .t-4 .card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+        .t-4 .btn { background: white; color: #764ba2; border: none; border-radius: 8px; padding: 10px; }
+
+        /* 5. Brutalist (Bold/High Contrast) */
+        body.t-5 { background: #ffff00; color: #000; font-family: 'Bebas Neue', sans-serif; }
+        .t-5 .card { background: #fff; border: 4px solid #000; box-shadow: 10px 10px 0px #000; border-radius: 0; }
+        .t-5 .btn { background: #000; color: #fff; width: 100%; font-size: 20px; border: none; }
+
+        /* 6. Newspaper (Classical/Academic) */
+        body.t-6 { background: #f4f1ea; color: #1a1a1a; font-family: 'Playfair Display', serif; }
+        .t-6 .card { border-top: 3px solid #000; border-bottom: 1px solid #000; border-radius: 0; padding: 20px 0; }
+        .t-6 .btn { text-decoration: underline; background: none; border: none; font-weight: bold; cursor: pointer; }
+
+        /* 7. Midnight Gold (Luxury/Premium) */
+        body.t-7 { background: #0f172a; color: #e2e8f0; font-family: 'Inter'; }
+        .t-7 .card { background: #1e293b; border: 1px solid #94a3b8; }
+        .t-7 h3 { color: #fbbf24; }
+        .t-7 .btn { background: #fbbf24; color: #000; border-radius: 4px; border: none; font-weight: 600; padding: 10px; }
+
+        /* 8. Forest (Eco/Organic) */
+        body.t-8 { background: #2d3a3a; color: #e0e0e0; font-family: 'Inter'; }
+        .t-8 .card { background: #3d4d4d; border-radius: 12px; border-left: 8px solid #84cc16; }
+        .t-8 .btn { background: #84cc16; color: #052e16; border: none; padding: 10px; border-radius: 4px; }
+
+        /* 9. Pop Art (Vibrant/Fun) */
+        body.t-9 { background: #ff00ff; color: #fff; font-family: 'Outfit'; }
+        .t-9 .card { background: #00ffff; color: #000; transform: rotate(-1deg); border: 3px solid #000; }
+        .t-9 .btn { background: #ffff00; color: #000; border: 2px solid #000; font-weight: 900; }
+
+        /* 10. Swiss Design (Grid/Minimal) */
+        body.t-10 { background: #ffffff; color: #000; font-family: Helvetica, Arial, sans-serif; }
+        .t-10 .card { border: 1px solid #ddd; border-radius: 0; }
+        .t-10 h3 { font-size: 40px; letter-spacing: -2px; text-transform: uppercase; }
+        .t-10 .btn { background: #ff0000; color: #fff; border: none; padding: 15px; }
+
+        /* 11. Material Design (Google-esque) */
+        body.t-11 { background: #eee; color: #333; font-family: 'Roboto', sans-serif; }
+        .t-11 .card { background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 4px; }
+        .t-11 .btn { background: #6200ee; color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); border: none; padding: 10px 16px; border-radius: 4px; }
+
+        /* 12. Ocean Breeze (Blue Gradient) */
+        body.t-12 { background: #f0f9ff; color: #075985; font-family: 'Inter'; }
+        .t-12 .card { background: white; border-bottom: 4px solid #0ea5e9; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .t-12 .btn { background: linear-gradient(to right, #0ea5e9, #2563eb); color: white; border: none; padding: 10px; border-radius: 8px; }
+
+        /* 13. High-Contrast Dark */
+        body.t-13 { background: #000; color: #fff; font-family: 'Inter'; }
+        .t-13 .card { border: 2px solid #fff; }
+        .t-13 .btn { background: #fff; color: #000; border: none; padding: 10px; font-weight: bold; }
+
+        /* 14. 90s Web (Nostalgic) */
+        body.t-14 { background: #008080; color: #000; font-family: "MS Sans Serif", Geneva, sans-serif; }
+        .t-14 .card { background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; border-radius: 0; }
+        .t-14 .btn { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; padding: 4px 10px; }
+
+        /* 15. Neo-Industrial (Concrete/Iron) */
+        body.t-15 { background: #334155; color: #f1f5f9; font-family: 'Space Mono'; }
+        .t-15 .card { background: #475569; border: 1px solid #94a3b8; clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 95% 100%, 0% 100%); }
+        .t-15 .btn { background: #cbd5e1; color: #1e293b; border: none; padding: 10px; text-transform: uppercase; }
+
+    </style>
+</head>
+<body class="t-1">
+
+    <div id="selector-panel">
+        <button class="t-btn" onclick="setT(1)">1. Cyberpunk</button>
+        <button class="t-btn" onclick="setT(2)">2. Pastel</button>
+        <button class="t-btn" onclick="setT(3)">3. Terminal</button>
+        <button class="t-btn" onclick="setT(4)">4. Glass</button>
+        <button class="t-btn" onclick="setT(5)">5. Brutalist</button>
+        <button class="t-btn" onclick="setT(6)">6. News</button>
+        <button class="t-btn" onclick="setT(7)">7. Gold</button>
+        <button class="t-btn" onclick="setT(8)">8. Forest</button>
+        <button class="t-btn" onclick="setT(9)">9. Pop</button>
+        <button class="t-btn" onclick="setT(10)">10. Swiss</button>
+        <button class="t-btn" onclick="setT(11)">11. Material</button>
+        <button class="t-btn" onclick="setT(12)">12. Ocean</button>
+        <button class="t-btn" onclick="setT(13)">13. Mono Dark</button>
+        <button class="t-btn" onclick="setT(14)">14. 90s Web</button>
+        <button class="t-btn" onclick="setT(15)">15. Industrial</button>
+    </div>
+
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h1 style="font-size: 3rem;">Build Buddy</h1>
+            <p>The marketplace for student collaboration and big ideas.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>VR Campus Tour</h3>
+                <p>Creating a 1:1 digital twin of the university. We have the 3D models, we need a Unity dev.</p>
+                <button class="btn">Join Project</button>
+            </div>
+            <div class="card">
+                <h3>StudySwap AI</h3>
+                <p>An algorithm to match study partners based on cognitive load and schedule. Need a data scientist.</p>
+                <button class="btn">Join Project</button>
+            </div>
+            <div class="card">
+                <h3>ZeroWaste Cafe</h3>
+                <p>Designing a system to track food waste in the dining hall. Looking for a UI designer.</p>
+                <button class="btn">Join Project</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setT(n) {
+            document.body.className = 't-' + n;
+        }
+    </script>
+</body>
+</html>

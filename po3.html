@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f4f1ea; font-family: 'Inter', sans-serif; color: #1a1a1a; }
+        
+        /* THEME CORE: NEUBRUTALISM */
+        .brutal-card {
+            background: white;
+            border: 3px solid #000;
+            box-shadow: 6px 6px 0px 0px #000;
+        }
+
+        .brutal-shadow-hover:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 9px 9px 0px 0px #000;
+        }
+
+        .brutal-btn {
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px 0px #000;
+            font-weight: 800;
+            transition: all 0.1s;
+        }
+
+        .brutal-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0px 0px 0px 0px #000;
+        }
+
+        .tag {
+            border: 2px solid #000;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .header-border { border-bottom: 3px solid #000; }
+    </style>
+</head>
+<body class="pb-20">
+
+    <nav class="bg-white header-border py-4 px-8 mb-10 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <h1 class="text-2xl font-black italic">Build<span class="text-[#ff6b6b]">Buddy</span></h1>
+            <div class="hidden md:flex gap-6 font-bold text-sm">
+                <a href="#" class="hover:underline">Home</a>
+                <a href="#" class="hover:underline">Explore</a>
+                <a href="#" class="border-b-4 border-[#ff6b6b]">My Projects</a>
+                <a href="#" class="hover:underline">Messages</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="relative hidden lg:block">
+                <input type="text" placeholder="Search projects..." class="border-3 border-black p-2 pl-4 w-64 font-bold text-sm outline-none">
+            </div>
+            <div class="w-10 h-10 rounded-full border-3 border-black bg-cyan-400 flex items-center justify-center font-black">A</div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6">
+        
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+            <div>
+                <h2 class="text-4xl font-black uppercase mb-2">My Projects</h2>
+                <div class="flex gap-4 font-bold text-sm">
+                    <button class="border-b-4 border-black pb-1">My Builds (1)</button>
+                    <button class="text-gray-400 hover:text-black transition">Joined Builds (0)</button>
+                </div>
+            </div>
+            <button class="brutal-btn bg-[#ff6b6b] text-white px-6 py-3 text-lg">+ New Build</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="brutal-card p-5 bg-[#ccff00]">
+                <p class="text-xs font-black uppercase tracking-tight">Active Builds</p>
+                <p class="text-4xl font-black mt-1">01</p>
+            </div>
+            <div class="brutal-card p-5 bg-white">
+                <p class="text-xs font-black uppercase tracking-tight">Open Roles</p>
+                <p class="text-4xl font-black mt-1 text-[#ff6b6b]">09</p>
+            </div>
+            <div class="brutal-card p-5 bg-cyan-300">
+                <p class="text-xs font-black uppercase tracking-tight">Pending Invites</p>
+                <p class="text-4xl font-black mt-1">03</p>
+            </div>
+        </div>
+
+        <hr class="border-t-3 border-black mb-12 opacity-10">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="brutal-card brutal-shadow-hover flex flex-col h-full overflow-hidden">
+                <div class="p-6 flex-grow">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="tag bg-[#ccff00]">Recruiting</span>
+                        <div class="flex items-center gap-1 font-black text-sm">
+                            <span>👥</span> 1/10
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-black mb-1 leading-none">peer to peer</h3>
+                    <p class="font-bold text-gray-500 text-sm mb-4 italic">networking • by aditya</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="tag bg-white">blockchain</span>
+                        <span class="tag bg-white">python</span>
+                        <span class="tag bg-white">js+1</span>
+                    </div>
+                </div>
+
+                <div class="p-6 pt-0 mt-auto">
+                    <button class="brutal-btn bg-[#ff6b6b] text-white w-full py-3 uppercase tracking-wider">
+                        Open Build
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-4 border-dashed border-black/20 rounded-none flex items-center justify-center min-h-[300px] group cursor-pointer hover:border-black/40 transition-colors">
+                <p class="font-black text-gray-400 group-hover:text-black uppercase">Start a new project</p>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

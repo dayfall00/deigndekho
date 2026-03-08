@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy - 10 Layout Concepts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .neubrutalism { border: 3px solid black; box-shadow: 5px 5px 0px 0px rgba(0,0,0,1); transition: all 0.2s; }
+        .neubrutalism:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px 0px rgba(0,0,0,1); }
+        .glass { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="bg-[#f4f1ea] font-['Inter'] p-8">
+
+    <h1 class="text-4xl font-bold mb-12 text-center">Build Buddy: 10 Layout Options</h1>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">1. Polished Neubrutalist Grid</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="neubrutalism bg-white p-6 rounded-none">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-[#ccff00] px-2 py-1 text-xs font-bold border-2 border-black">RECRUITING</span>
+                    <span class="font-bold text-sm">1/10 👥</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">peer to peer</h3>
+                <p class="text-gray-600 mb-4">Networking project by <u>aditya</u></p>
+                <div class="flex gap-2 mb-6">
+                    <span class="text-xs font-mono bg-gray-100 p-1 border border-black">#blockchain</span>
+                    <span class="text-xs font-mono bg-gray-100 p-1 border border-black">#python</span>
+                </div>
+                <button class="w-full neubrutalism bg-[#ff6b6b] py-2 font-bold uppercase">Open Build</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">2. Modern SaaS List View</h2>
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 divide-y">
+            <div class="p-4 flex items-center justify-between hover:bg-gray-50 transition">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">P2P</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900">peer to peer</h3>
+                        <p class="text-xs text-gray-500">By aditya • Networking</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-2 py-1 rounded-full bg-green-100 text-green-700 text-xs font-medium">Recruiting</span>
+                </div>
+                <div class="text-sm text-gray-500 font-medium">1 / 10 spots</div>
+                <button class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-semibold hover:bg-gray-50">View Details</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">3. Status-Based Columns</h2>
+        <div class="flex gap-6 overflow-x-auto pb-4">
+            <div class="min-w-[300px] bg-gray-100 p-4 rounded-lg">
+                <h4 class="font-bold text-gray-500 mb-4 text-sm">RECRUITING (1)</h4>
+                <div class="bg-white p-4 rounded shadow-sm border-b-2 border-blue-500">
+                    <h3 class="font-bold">peer to peer</h3>
+                    <div class="mt-4 flex justify-between items-center text-xs">
+                        <span class="text-gray-400">aditya</span>
+                        <div class="flex -space-x-2">
+                            <div class="w-6 h-6 rounded-full bg-blue-500 border-2 border-white"></div>
+                            <div class="w-6 h-6 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-[8px]">+9</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">4. High-Density Compact Grid</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <div class="bg-white border border-gray-200 rounded-lg p-3 hover:ring-2 ring-indigo-500 cursor-pointer">
+                <div class="h-24 bg-gray-50 rounded mb-2 flex items-center justify-center text-2xl">🌐</div>
+                <h3 class="font-bold text-sm truncate">peer to peer</h3>
+                <p class="text-[10px] text-gray-400">1/10 Members</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20 bg-black p-8 rounded-lg">
+        <h2 class="text-xl font-bold mb-4 text-green-500 font-mono">5. dev_mode_terminal</h2>
+        <div class="font-mono text-sm text-green-400 border border-green-900 p-4">
+            <p class="mb-2">> fetching builds...</p>
+            <div class="border-l-2 border-green-500 pl-4 py-2 hover:bg-green-900/20">
+                <p class="font-bold text-white">[01] peer_to_peer.py</p>
+                <p>STATUS: RECRUITING | CAPACITY: 10%</p>
+                <p>TAGS: blockchain, python, js</p>
+                <p class="mt-2 text-green-700 underline">exec open_build()</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20 bg-gradient-to-br from-purple-500 to-pink-500 p-12 rounded-3xl">
+        <h2 class="text-xl font-bold mb-4 text-white">6. Glassmorphism Concept</h2>
+        <div class="glass max-w-sm p-6 rounded-2xl text-white">
+            <div class="bg-white/20 w-fit px-3 py-1 rounded-full text-xs mb-4">Active Recruitment</div>
+            <h3 class="text-2xl font-bold mb-1">Peer to Peer</h3>
+            <p class="opacity-70 mb-6 italic">by aditya</p>
+            <div class="flex justify-between items-center">
+                <span class="text-sm font-light">1 / 10 Members</span>
+                <button class="bg-white text-purple-600 px-6 py-2 rounded-xl font-bold">Open</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">7. Preview Panel Layout</h2>
+        <div class="flex h-[300px] border border-gray-300 rounded-lg overflow-hidden bg-white">
+            <div class="w-1/3 border-r overflow-y-auto">
+                <div class="p-4 bg-indigo-50 border-b border-indigo-100">
+                    <h3 class="font-bold">peer to peer</h3>
+                    <p class="text-xs text-gray-500">Networking</p>
+                </div>
+                <div class="p-4 border-b">
+                    <h3 class="font-bold text-gray-400">Project Beta</h3>
+                    <p class="text-xs text-gray-500">AI Tool</p>
+                </div>
+            </div>
+            <div class="w-2/3 p-8">
+                <div class="flex justify-between">
+                    <h2 class="text-3xl font-bold">peer to peer</h2>
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded">Join Build</button>
+                </div>
+                <p class="mt-4 text-gray-600">Full project description and roadmap would go here...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">8. Featured Project Hero</h2>
+        <div class="bg-white rounded-3xl overflow-hidden shadow-xl border flex flex-col md:flex-row">
+            <div class="md:w-1/2 bg-slate-900 p-12 text-white flex flex-col justify-center">
+                <span class="text-indigo-400 font-bold mb-2">FEATURED BUILD</span>
+                <h3 class="text-5xl font-black mb-4">peer to peer</h3>
+                <p class="text-slate-400 mb-8">Revolutionizing decentralized networking protocols through Python and Blockchain integration.</p>
+                <div class="flex gap-4">
+                    <button class="bg-indigo-500 px-8 py-3 rounded-full font-bold">Manage Build</button>
+                    <button class="border border-slate-700 px-8 py-3 rounded-full font-bold">View Team</button>
+                </div>
+            </div>
+            <div class="md:w-1/2 bg-slate-100 p-8 flex items-center justify-center">
+                <div class="text-8xl">⛓️</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">9. Data-Rich Table</h2>
+        <table class="w-full bg-white rounded-lg overflow-hidden shadow-sm">
+            <thead class="bg-gray-50 text-left text-xs uppercase text-gray-500 font-bold">
+                <tr>
+                    <th class="p-4">Project Name</th>
+                    <th class="p-4">Lead</th>
+                    <th class="p-4">Stack</th>
+                    <th class="p-4">Availability</th>
+                    <th class="p-4 text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y text-sm">
+                <tr>
+                    <td class="p-4 font-bold">peer to peer</td>
+                    <td class="p-4 text-gray-600">aditya</td>
+                    <td class="p-4">
+                        <span class="bg-slate-100 px-2 py-1 rounded text-[10px]">PYTHON</span>
+                        <span class="bg-slate-100 px-2 py-1 rounded text-[10px]">JS</span>
+                    </td>
+                    <td class="p-4 italic text-green-600">9 spots left</td>
+                    <td class="p-4 text-right"><button class="text-indigo-600 font-bold">Open</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="mb-20">
+        <h2 class="text-xl font-bold mb-4 uppercase tracking-wider">10. Social-Style Cards</h2>
+        <div class="max-w-md bg-white border rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-orange-400 flex items-center justify-center text-white font-bold">A</div>
+                <div>
+                    <h4 class="font-bold leading-none">aditya</h4>
+                    <span class="text-xs text-gray-400">posted 2 hours ago</span>
+                </div>
+            </div>
+            <div class="aspect-video bg-gray-100 rounded-xl mb-4 flex items-center justify-center text-4xl">🤝</div>
+            <h3 class="text-xl font-bold mb-2">peer to peer</h3>
+            <p class="text-sm text-gray-600 mb-4">Looking for 9 more builders to join the networking revolution...</p>
+            <div class="flex justify-between items-center pt-4 border-t">
+                <div class="flex gap-4 text-gray-400 text-sm font-medium">
+                    <span>❤️ 12</span>
+                    <span>💬 3</span>
+                </div>
+                <button class="bg-black text-white px-4 py-2 rounded-lg text-sm font-bold">Join the Build</button>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

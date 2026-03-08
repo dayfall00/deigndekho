@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Direction Prototypes - 13 Options</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;600&family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&family=Merriweather:wght@300;400;700&family=Montserrat:wght@400;700;900&family=Nunito:wght@400;600;800&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;900&family=Syne:wght@700;800&family=Varela+Round&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES & THEME DEFINITIONS --- */
+
+        :root {
+            /* === Base Theme: Option 1 (Silicon Valley Glass) === */
+            --bg-color: #121212;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent-primary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --accent-solid: #3b82f6;
+            --accent-glow: 0 0 20px rgba(59, 130, 246, 0.5);
+            --font-headings: 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --heading-weight: 700;
+            --heading-transform: none;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: 1px solid rgba(255, 255, 255, 0.1);
+            --card-radius: 16px;
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --card-backdrop: blur(20px) saturate(180%);
+            --card-inset-glow: none;
+            --button-radius: 8px;
+            --button-border: none;
+            --button-shadow: var(--accent-glow);
+            --button-shadow-hover: var(--accent-glow);
+            --button-transform-hover: translateY(-2px);
+        }
+
+        /* === Option 2: Grid === */
+        body.theme-grid {
+            --bg-color: #000000;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent-primary: #00ff41;
+            --accent-solid: #00ff41;
+            --accent-glow: none;
+            --font-headings: 'JetBrains Mono', monospace;
+            --font-body: -apple-system, BlinkMacSystemFont, sans-serif;
+            --heading-weight: 400;
+            --heading-transform: uppercase;
+            --card-bg: #050505;
+            --card-border: 1px solid #333333;
+            --card-radius: 0px;
+            --card-shadow: none;
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 0px;
+             --button-border: 2px solid var(--accent-solid);
+             --button-shadow: none;
+             --button-shadow-hover: none;
+             --button-transform-hover: none;
+        }
+
+        /* === Option 3: Library === */
+        body.theme-library {
+            --bg-color: #1c1917;
+            --text-primary: #e7e5e4;
+            --text-secondary: #a8a29e;
+            --accent-primary: #c27b68;
+             --accent-solid: #c27b68;
+            --accent-glow: none;
+            --font-headings: 'Merriweather', serif;
+            --font-body: -apple-system, BlinkMacSystemFont, sans-serif;
+            --heading-weight: 700;
+            --heading-transform: none;
+            --card-bg: #262321;
+            --card-border: 1px solid transparent;
+            --card-radius: 12px;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            --card-backdrop: none;
+            --card-inset-glow: inset 0 0 20px rgba(194, 123, 104, 0.1); 
+            --button-radius: 6px;
+             --button-border: none;
+             --button-shadow: none;
+             --button-shadow-hover: none;
+             --button-transform-hover: translateY(-2px);
+        }
+
+        /* === Option 4: Swiss (Matte) === */
+        body.theme-swiss {
+            --bg-color: #F5F5F2;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --accent-primary: #2E4F2F;
+             --accent-solid: #2E4F2F;
+            --accent-glow: none;
+            --font-headings: 'Roboto', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --heading-weight: 900;
+            --heading-transform: none;
+            --card-bg: #FFFFFF;
+            --card-border: none;
+            --card-radius: 0px;
+            --card-shadow: none;
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 0px;
+             --button-border: none;
+             --button-shadow: none;
+             --button-shadow-hover: none;
+             --button-transform-hover: none;
+        }
+
+        /* === Option 5: Atelier (Light Paper) === */
+        body.theme-atelier {
+            --bg-color: #FDFBF7;
+            --text-primary: #33302E;
+            --text-secondary: #6B6661;
+            --accent-primary: #BC6C58;
+             --accent-solid: #BC6C58;
+            --accent-glow: none;
+            --font-headings: 'EB Garamond', serif;
+            --font-body: 'Gill Sans', sans-serif; 
+            --heading-weight: 600;
+            --heading-transform: none;
+            --card-bg: #FFFEFC;
+            --card-border: none;
+            --card-radius: 4px;
+            --card-shadow: none;
+            --card-backdrop: none;
+            --card-inset-glow: inset 1px 1px 3px rgba(0,0,0,0.08), inset -1px -1px 2px rgba(255,255,255,1);
+            --button-radius: 4px;
+             --button-border: none;
+             --button-shadow: none;
+             --button-shadow-hover: none;
+             --button-transform-hover: translateY(-1px);
+        }
+
+        /* === Option 6: Anodized (Matte Metal) === */
+        body.theme-anodized {
+            --bg-color: #1A1A1A;
+            --text-primary: #E0E0E0;
+            --text-secondary: #888888;
+            --accent-primary: #E65100;
+             --accent-solid: #E65100;
+            --accent-glow: none;
+            --font-headings: 'Montserrat', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --heading-weight: 700;
+            --heading-transform: uppercase;
+            --card-bg: #262626;
+            --card-border: 1px solid #4A4A4A;
+            --card-radius: 2px;
+            --card-shadow: none;
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 2px;
+             --button-border: none;
+             --button-shadow: none;
+             --button-shadow-hover: none;
+             --button-transform-hover: none;
+        }
+
+        /* === Option 7: Atelier (Dark Paper) === */
+        body.theme-atelier-dark {
+            --bg-color: #1c1a18;
+            --text-primary: #e8e6e3;
+            --text-secondary: #999591;
+            --accent-primary: #cc7a6a;
+             --accent-solid: #cc7a6a;
+            --accent-glow: none;
+            --font-headings: 'EB Garamond', serif;
+            --font-body: 'Gill Sans', sans-serif; 
+            --heading-weight: 600;
+            --heading-transform: none;
+            --card-bg: #292624;
+            --card-border: none;
+            --card-radius: 4px;
+            --card-shadow: none;
+            --card-backdrop: none;
+            --card-inset-glow: inset 2px 2px 5px rgba(0,0,0,0.5), inset -1px -1px 2px rgba(255,255,255,0.07);
+            --button-radius: 4px;
+             --button-border: none;
+             --button-shadow: none;
+             --button-shadow-hover: none;
+             --button-transform-hover: translateY(-1px);
+        }
+
+        /* === Option 8: Neo-Brutalist Pop === */
+        body.theme-neo-brutalist {
+            --bg-color: #E0F2E9;
+            --text-primary: #000000;
+            --text-secondary: #333333;
+            --accent-primary: #FF00FF;
+            --accent-solid: #FF00FF;
+            --accent-glow: none;
+            --font-headings: 'Archivo Black', 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --heading-weight: 800;
+            --heading-transform: uppercase;
+            --card-bg: #FFFFFF;
+            --card-border: 3px solid #000000;
+            --card-radius: 0px;
+            --card-shadow: 6px 6px 0px #000000;
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 0px;
+            --button-border: 3px solid #000000;
+            --button-shadow: 6px 6px 0px #000000;
+            --button-shadow-hover: 0px 0px 0px #000000;
+            --button-transform-hover: translate(6px, 6px);
+        }
+
+        /* === Option 9: Biophilic Sanctuary === */
+        body.theme-biophilic {
+            --bg-color: #F2F5F1;
+            --text-primary: #2F3E2F;
+            --text-secondary: #5C6B5C;
+            --accent-primary: #7F9F7F;
+            --accent-solid: #7F9F7F;
+            --accent-glow: 0 4px 14px rgba(127, 159, 127, 0.4);
+            --font-headings: 'Nunito', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            --heading-weight: 800;
+            --heading-transform: none;
+            --card-bg: #FFFFFF;
+            --card-border: none;
+            --card-radius: 32px;
+            --card-shadow: 0 12px 24px rgba(47, 62, 47, 0.08);
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 50px;
+            --button-border: none;
+            --button-shadow: none;
+            --button-shadow-hover: 0 6px 18px rgba(127, 159, 127, 0.6);
+            --button-transform-hover: translateY(-3px);
+        }
+
+        /* === Option 10: Y2K Cyber-Lounge === */
+        body.theme-y2k {
+            --bg-color: #111111;
+            --text-primary: #E0E0FF;
+            --text-secondary: #8888AA;
+            --accent-primary: linear-gradient(90deg, #00FFFF, #FF00FF);
+            --accent-solid: #00FFFF;
+            --accent-glow: 0 0 15px rgba(0, 255, 255, 0.6);
+            --font-headings: 'Orbitron', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --heading-weight: 700;
+            --heading-transform: uppercase;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: 1px solid #00FFFF;
+            --card-radius: 4px;
+            --card-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+            --card-backdrop: blur(10px);
+            --card-inset-glow: none;
+            --button-radius: 0px;
+            --button-border: 1px solid #00FFFF;
+            --button-shadow: none;
+            --button-shadow-hover: 0 0 20px rgba(0, 255, 255, 0.8);
+            --button-transform-hover: none;
+        }
+
+        /* === NEW: Option 11: The Gilded Editorial (Luxury) === */
+        body.theme-gilded {
+            --bg-color: #080a12; /* Deep Midnight */
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-primary: #D4AF37; /* Metallic Gold */
+            --accent-solid: #D4AF37;
+            --accent-glow: none;
+            --font-headings: 'Cinzel', serif; /* High contrast serif */
+            --font-body: 'Montserrat', sans-serif; /* Clean light sans */
+            --heading-weight: 400;
+            --heading-transform: uppercase;
+            --card-bg: transparent;
+            --card-border: none;
+            /* Gold underlines for cards instead of boxes */
+            --card-radius: 0px;
+            --card-shadow: none;
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 0px;
+            --button-border: 1px solid var(--accent-solid);
+            --button-shadow: none;
+            --button-shadow-hover: none;
+            --button-transform-hover: none;
+        }
+        /* Special card styling for Gilded theme */
+        body.theme-gilded .card { border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding: 32px 0; }
+        body.theme-gilded .card:hover { border-color: rgba(212, 175, 55, 1); }
+
+        /* === NEW: Option 12: The Clay Play (Claymorphism) === */
+        body.theme-clay {
+            --bg-color: #F0F4F8; /* Soft airy background */
+            --text-primary: #2D3748;
+            --text-secondary: #718096;
+            --accent-primary: #FF9F43; /* Soft friendly orange/coral */
+            --accent-solid: #FF9F43;
+            --accent-glow: none;
+            --font-headings: 'Varela Round', sans-serif; /* Rounded friendly sans */
+            --font-body: 'Varela Round', sans-serif;
+            --heading-weight: 600;
+            --heading-transform: none;
+            --card-bg: #FFFFFF;
+            --card-border: none;
+            --card-radius: 32px;
+            /* Complex Claymorphism Shadows for puffy 3D look */
+            --card-shadow: 12px 12px 24px rgba(174, 190, 205, 0.3), -12px -12px 24px rgba(255, 255, 255, 0.8), inset 2px 2px 4px rgba(255,255,255,0.5);
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 24px;
+            --button-border: none;
+            /* Clay button shadow */
+            --button-shadow: 6px 6px 12px rgba(174, 190, 205, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.8);
+            --button-shadow-hover: 4px 4px 8px rgba(174, 190, 205, 0.4), -4px -4px 8px rgba(255, 255, 255, 0.8);
+            --button-transform-hover: scale(0.98);
+        }
+
+        /* === NEW: Option 13: The E-Ink Terminal (Retro Paper) === */
+        body.theme-e-ink {
+            --bg-color: #EBEBEB; /* Dusty paper grey */
+            --text-primary: #111111; /* Hard black */
+            --text-secondary: #555555;
+            --accent-primary: #333333; /* Dark Grey accent */
+            --accent-solid: #333333;
+            --accent-glow: none;
+            --font-headings: 'Fira Code', monospace;
+            --font-body: 'Fira Code', monospace;
+            --heading-weight: 600;
+            --heading-transform: uppercase;
+            --card-bg: #FFFFFF;
+            --card-border: 2px solid #111111;
+            --card-radius: 0px;
+            /* Hard pixelated drop shadow like early GUI */
+            --card-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+            --card-backdrop: none;
+            --card-inset-glow: none;
+            --button-radius: 0px;
+            --button-border: 2px solid #111111;
+            --button-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+            --button-shadow-hover: 2px 2px 0px rgba(0,0,0,0.3);
+            --button-transform-hover: translate(2px, 2px);
+        }
+
+
+        /* --- BASE RESET & LAYOUT --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        
+        /* Option 1 Background (Blurred Moving Blobs) */
+        .bg-blobs {
+            position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        .bg-blobs::before, .bg-blobs::after {
+            content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; filter: blur(100px);
+        }
+        .bg-blobs::before { background: rgba(139, 92, 246, 0.15); top: -10%; left: -10%; animation: float1 20s infinite alternate; }
+        .bg-blobs::after { background: rgba(59, 130, 246, 0.15); bottom: -10%; right: -10%; animation: float2 15s infinite alternate; }
+
+        /* Option 2 Background (Grid) */
+        .bg-grid {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+            background-image: linear-gradient(to right, #222 1px, transparent 1px), linear-gradient(to bottom, #222 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Option 5 & 7 Background (Noise Textures) */
+        .bg-texture, .bg-texture-dark, .bg-texture-dust {
+             position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+        }
+        .bg-texture { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"); }
+        .bg-texture-dark { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='white' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E"); }
+
+        /* Option 9 Background (Biophilic Opaque Blobs) */
+        .bg-bio-blobs {
+            position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        .bg-bio-blobs::before, .bg-bio-blobs::after {
+            content: ''; position: absolute; width: 500px; height: 500px; border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%;
+            opacity: 0.15; mix-blend-mode: multiply;
+        }
+        .bg-bio-blobs::before { background: #8FBC8F; top: 10%; left: -10%; animation: bioFloat1 30s infinite alternate ease-in-out; }
+        .bg-bio-blobs::after { background: #D2B48C; bottom: 10%; right: -10%; animation: bioFloat2 35s infinite alternate ease-in-out; }
+
+        /* Option 10 Background (Y2K Gradient + Scanlines) */
+        .bg-y2k-grad {
+             position: fixed; inset: 0; z-index: -2; opacity: 0; transition: opacity 0.3s ease;
+             background: linear-gradient(to bottom, #222233, #111122);
+        }
+        .bg-scanlines {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+            background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.2) 3px, rgba(0,0,0,0.2) 4px);
+        }
+
+        /* NEW Option 11 Background (Gilded Lines) */
+        .bg-lines-gold {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+            background-image: repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0px, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 50px);
+        }
+        /* NEW Option 12 Background (Clay Pastel Mesh) */
+        .bg-mesh-pastel {
+             position: fixed; inset: 0; z-index: -2; opacity: 0; transition: opacity 0.3s ease;
+             background: radial-gradient(circle at top left, #FFDEE9, transparent 40%), radial-gradient(circle at bottom right, #B5FFFC, transparent 40%); background-color: #F0F4F8;
+        }
+        /* NEW Option 13 Background (E-Ink Dust Texture) */
+        .bg-texture-dust {
+             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+        }
+
+        /* Activate backgrounds based on theme class */
+        body:not([class*="theme-"]) .bg-blobs { opacity: 1; }
+        body.theme-grid .bg-grid { opacity: 1; }
+        body.theme-atelier .bg-texture { opacity: 1; }
+        body.theme-atelier-dark .bg-texture-dark { opacity: 1; }
+        body.theme-biophilic .bg-bio-blobs { opacity: 1; }
+        body.theme-y2k .bg-y2k-grad, body.theme-y2k .bg-scanlines { opacity: 1; }
+        body.theme-gilded .bg-lines-gold { opacity: 1; }
+        body.theme-clay .bg-mesh-pastel { opacity: 1; }
+        body.theme-e-ink .bg-texture-dust { opacity: 1; }
+
+
+        /* --- CORE COMPONENTS --- */
+
+        /* Switcher */
+        .switcher {
+            position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.9);
+            padding: 10px 5px; display: flex; overflow-x: auto; justify-content: flex-start; gap: 5px; z-index: 100; border-bottom: 1px solid #333;
+            /* Scrollbar hiding for cleaner look */
+            -ms-overflow-style: none; scrollbar-width: none;
+        }
+        .switcher::-webkit-scrollbar { display: none; }
+
+        .switcher button {
+            padding: 6px 10px; background: #333; color: #aaa; border: 1px solid #444;
+            cursor: pointer; font-family: sans-serif; font-size: 0.75rem; transition: all 0.2s; white-space: nowrap;
+            flex-shrink: 0; /* Ensures buttons don't squish on small screens */
+        }
+        .switcher button:hover { color: white; border-color: #666;}
+        .switcher button.active { background: white; color: black; border-color: white;}
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 80px auto 0; padding: 40px 20px; }
+        .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+        .logo { font-family: var(--font-headings); font-weight: var(--heading-weight); font-size: 1.5rem; letter-spacing: var(--heading-spacing); text-transform: var(--heading-transform); }
+
+        /* Typography & Hero */
+        h1, h2, h3 {
+            font-family: var(--font-headings);
+            font-weight: var(--heading-weight);
+            text-transform: var(--heading-transform);
+        }
+        .hero { text-align: center; margin-bottom: 80px; }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero p { font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block; padding: 12px 32px;
+            background: var(--accent-primary);
+            color: white; text-decoration: none;
+            border-radius: var(--button-radius);
+            border: var(--button-border);
+            font-weight: 600; cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--button-shadow);
+            position: relative;
+        }
+
+        /* General Button Hover */
+        .btn:hover {
+            box-shadow: var(--button-shadow-hover);
+            transform: var(--button-transform-hover);
+        }
+
+        /* Theme Specific Button Tweaks */
+        body.theme-grid .btn { background: transparent; color: var(--accent-solid); }
+        body.theme-grid .btn:hover { background: var(--accent-solid); color: black; }
+        
+        body.theme-swiss .btn:hover, 
+        body.theme-atelier .btn:hover, 
+        body.theme-atelier-dark .btn:hover,
+        body.theme-anodized .btn:hover { opacity: 0.9; }
+
+        body.theme-neo-brutalist .btn { color: black; transition: all 0.1s ease;}
+        body.theme-gilded .btn { background: transparent; color: var(--accent-solid); }
+        body.theme-gilded .btn:hover { background: var(--accent-solid); color: black; }
+
+
+        /* Card Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+        /* Card Style */
+        .card {
+            background: var(--card-bg);
+            border: var(--card-border);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            box-shadow: var(--card-inset-glow), var(--card-shadow);
+            backdrop-filter: var(--card-backdrop); -webkit-backdrop-filter: var(--card-backdrop);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .card h3 { margin-bottom: 16px; font-size: 1.5rem; }
+        .card p { color: var(--text-secondary); line-height: 1.6; }
+
+        /* Card Hover States */
+        body:not([class*="theme-"]) .card:hover { transform: translateY(-5px); }
+        body.theme-grid .card:hover, body.theme-anodized .card:hover { border-color: var(--accent-solid); }
+        body.theme-swiss .card:hover { background: #f9f9f9; }
+        body.theme-atelier .card:hover { background: #faf9f7; }
+        body.theme-atelier-dark .card:hover { background: #33302d; }
+        body.theme-neo-brutalist .card:hover { transform: translate(4px, 4px); box-shadow: 2px 2px 0px #000; transition: all 0.1s ease;}
+        body.theme-biophilic .card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(47, 62, 47, 0.12); }
+        body.theme-y2k .card:hover { border-color: #FF00FF; box-shadow: 0 0 20px rgba(255, 0, 255, 0.4); }
+        /* New Hover States */
+        body.theme-clay .card:hover { transform: translateY(-3px); box-shadow: 16px 16px 32px rgba(174, 190, 205, 0.3), -16px -16px 32px rgba(255, 255, 255, 0.8), inset 1px 1px 2px rgba(255,255,255,0.5);}
+        body.theme-e-ink .card:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px rgba(0,0,0,0.3); }
+
+
+        /* Animations */
+        @keyframes float1 { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(100px, 50px) rotate(20deg); } }
+        @keyframes float2 { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(-120px, -70px) rotate(-15deg); } }
+        @keyframes bioFloat1 { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 100% { transform: translate(50px, 30px) rotate(5deg) scale(1.05); } }
+        @keyframes bioFloat2 { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 100% { transform: translate(-60px, -40px) rotate(-8deg) scale(1.1); } }
+
+        /* Y2K specific small text font */
+        body.theme-y2k .nav div, body.theme-y2k .card p { font-family: 'VT323', monospace; font-size: 1.1rem; letter-spacing: 0.05em; }
+
+    </style>
+</head>
+<body>
+
+    <div class="switcher">
+        <button onclick="setTheme('glass')" class="active" id="btn-glass">1. Glass</button>
+        <button onclick="setTheme('grid')" id="btn-grid">2. Grid</button>
+        <button onclick="setTheme('library')" id="btn-library">3. Library</button>
+        <button onclick="setTheme('swiss')" id="btn-swiss">4. Swiss</button>
+        <button onclick="setTheme('atelier')" id="btn-atelier">5. Atelier Light</button>
+        <button onclick="setTheme('anodized')" id="btn-anodized">6. Anodized</button>
+        <button onclick="setTheme('atelier-dark')" id="btn-atelier-dark">7. Atelier Dark</button>
+        <button onclick="setTheme('neo-brutalist')" id="btn-neo-brutalist">8. Neo-Brutal</button>
+        <button onclick="setTheme('biophilic')" id="btn-biophilic">9. Biophilic</button>
+        <button onclick="setTheme('y2k')" id="btn-y2k">10. Y2K Cyber</button>
+        <button onclick="setTheme('gilded')" id="btn-gilded">11. Gilded Editorial</button>
+        <button onclick="setTheme('clay')" id="btn-clay">12. Clay Play</button>
+        <button onclick="setTheme('e-ink')" id="btn-e-ink">13. E-Ink Terminal</button>
+    </div>
+
+    <div class="bg-blobs"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-texture"></div>
+    <div class="bg-texture-dark"></div>
+    <div class="bg-bio-blobs"></div>
+    <div class="bg-y2k-grad"></div>
+    <div class="bg-scanlines"></div>
+    <div class="bg-lines-gold"></div>
+    <div class="bg-mesh-pastel"></div>
+    <div class="bg-texture-dust"></div>
+
+
+    <div class="container">
+        <nav class="nav">
+            <div class="logo">Project Nexus</div>
+            <div style="color: var(--text-secondary)">Menu</div>
+        </nav>
+
+        <section class="hero">
+            <h1>The Next Generation<br>Digital Infrastructure.</h1>
+            <p>Build faster, scale globally, and accelerate your workflow with our cutting-edge platform designed for modern teams.</p>
+            <button class="btn">Get Started Now</button>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h3>Real-time Deployment</h3>
+                <p>Push code and see it live instantly. Our global edge network ensures sub-millisecond latency for end users regardless of location.</p>
+            </div>
+            <div class="card">
+                <h3>Advanced Analytics</h3>
+                <p>Deep dive into your traffic patterns with granular data. Understand user behavior without compromising privacy or performance.</p>
+            </div>
+            <div class="card">
+                <h3>Collaborative Core</h3>
+                <p>Built for teams to work together seamlessly. Share previews, leave comments, and manage access controls in one unified dashboard.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function setTheme(themeName) {
+            // Reset all theme classes
+            document.body.className = '';
+            
+            // Update buttons state
+            document.querySelectorAll('.switcher button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + themeName).classList.add('active');
+
+            // Apply new theme class (if not default glass)
+            if (themeName !== 'glass') {
+                document.body.classList.add('theme-' + themeName);
+            }
+        }
+    </script>
+</body>
+</html>

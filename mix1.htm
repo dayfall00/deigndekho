@@ -1,0 +1,657 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy: Sketch-Morphism Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. CORE VARIABLES & SETUP --- */
+        :root {
+            /* Neumorphic base colors (Soft, off-white/gray) */
+            --bg: #e0e5ec;
+            --text-main: #374151;
+            --text-sketch: #111; /* Dark for sketch lines */
+            
+            /* Neumorphic Shadows (Crucial for the 'soft' look) */
+            --shadow-out: 9px 9px 16px rgba(163, 177, 198, 0.6), 
+                          -9px -9px 16px rgba(255, 255, 255, 0.5);
+            --shadow-in: inset 3px 3px 7px rgba(163, 177, 198, 0.6), 
+                         inset -3px -3px 7px rgba(255, 255, 255, 0.5);
+            
+            /* Accent Colors (Slightly blurry, 'glass' pop) */
+            --accent-primary: rgba(79, 70, 229, 0.8); /* Indigo Glass */
+            --accent-sec: rgba(236, 72, 153, 0.8); /* Pink Glass */
+
+            /* Fonts */
+            --font-clean: 'Plus Jakarta Sans', sans-serif;
+            --font-sketch: 'Architects Daughter', cursive;
+
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-clean);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. SOCIAL LAYOUT (LinkedIn Style) --- */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 30px;
+            max-width: 1300px;
+            width: 100%;
+            padding: 40px 20px;
+            margin-top: 60px; /* Space for a top navbar */
+        }
+
+        /* Common container settings */
+        .sidebar-panel, .feed-post, .widget-panel {
+            background-color: var(--bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow-out);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        /* --- 3. MERGED AESTHETIC ELEMENTS --- */
+
+        /* A. THE SKETCH LINE (Imperfect border) */
+        .sketch-border {
+            border: 2px solid var(--text-sketch);
+            /* This SVG filter creates the 'wobbly' sketch line effect */
+            border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M5,5 L95,5 L95,95 L5,95 Z' stroke='black' stroke-width='4' fill='none' stroke-dasharray='10 5'/%3E%3C/svg%3E") 10 stretch;
+            /* Imperfect border-radius border override */
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+        }
+
+        /* Apply Sketch to specific elements */
+        .feed-post, .main-btn, .avatar-container {
+            border: 2px solid #111;
+            /* Simpler imperfect border for performance */
+            border-radius: 2% 6% 5% 4% / 1% 1% 2% 4%;
+        }
+
+        /* B. THE TILT ELEMENT ( Subtle Rotation) */
+        .sidebar-panel { transform: rotate(-1.5deg); }
+        .feed-post { transform: rotate(1deg); margin-bottom: 25px;}
+        .widget-panel { transform: rotate(-0.5deg); }
+
+        /* Tilt & Lift on Hover */
+        .feed-post:hover, .main-btn:hover {
+            transform: translateY(-5px) scale(1.02) rotate(0deg);
+            box-shadow: 15px 15px 30px rgba(163, 177, 198, 0.7), 
+                        -15px -15px 30px rgba(255, 255, 255, 0.6);
+        }
+
+        /* C. NEUMORPHIC SOFT (Shadows are already in var(--shadow-out)) */
+
+        /* D. GLASS MORPHISM (Used for the 'pop' elements) */
+        .glass-pop {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- 4. SPECIFIC UI COMPONENTS --- */
+
+        /* Header / Navbar (Minimal) */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; height: 70px;
+            background: rgba(224, 229, 236, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #111;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 50px; z-index: 1000;
+        }
+        .logo { font-family: var(--font-sketch); font-size: 1.8rem; font-weight: bold; }
+
+        /* Avatars */
+        .avatar-container {
+            width: 70px; height: 70px;
+            background: var(--accent-primary);
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-sketch); font-size: 2rem; color: #fff;
+            box-shadow: var(--shadow-in); /* Inset shadow for depth */
+        }
+        .post-avatar { width: 50px; height: 50px; border-radius: 5px; margin-right: 15px; }
+
+        /* Buttons */
+        .main-btn {
+            background-color: var(--accent-primary);
+            color: #fff;
+            border: 2px solid #111;
+            font-family: var(--font-sketch);
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 4px 4px 0px #111; /* Sketchy shadow */
+        }
+        .main-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #111;
+        }
+
+        /* Typography */
+        .post-header strong { font-size: 1.2rem; color: #111; }
+        .post-header small { color: #666; font-family: var(--font-sketch); }
+        .post-content { font-family: var(--font-clean); line-height: 1.7; margin: 15px 0; }
+        .tag {
+            display: inline-block;
+            font-family: var(--font-sketch);
+            background: var(--bg);
+            border: 1px solid #111;
+            padding: 2px 8px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Build Buddy (Beta)</div>
+        <button class="main-btn glass-pop" style="background:var(--accent-sec);">Post Idea</button>
+    </div>
+
+    <div class="app-container">
+
+        <div class="sidebar">
+            <div class="sidebar-panel">
+                <div class="avatar-container" style="margin: 0 auto 15px;">AJ</div>
+                <h2 style="text-align: center; margin-bottom: 5px; font-family: var(--font-sketch);">Alex Johnson</h2>
+                <p style="text-align: center; font-size: 0.9rem; color: #666;">CS Junior | Building AI Stuff</p>
+                <div style="border-top: 2px solid #111; margin: 15px 0;"></div>
+                <p style="font-size: 0.8rem; line-height: 1.6;">
+                    <strong>Connections:</strong> 158 (Sketch)<br>
+                    <strong>Projects:</strong> 3 active
+                </p>
+            </div>
+        </div>
+
+        <div class="feed">
+            
+            <div class="feed-post">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div class="avatar-container post-avatar" style="background:var(--accent-sec);">SC</div>
+                    <div class="post-header">
+                        <strong>Sarah Chen</strong> <br>
+                        <small>Looking for a UI/UX Lead</small>
+                    </div>
+                </div>
+                <div class="post-content">
+                    Hey everyone! 🚀 Working on an AR app for virtual campus tours. We have the technical foundation set up but desperately need someone with strong product design skills.
+                    <br><br>
+                    <span class="tag">#AR</span> <span class="tag">#Unity</span> <span class="tag">#Design</span>
+                </div>
+                <button class="main-btn">View Project</button>
+                <button class="main-btn" style="background:none; color:#111; box-shadow:none; border:none; text-decoration:underline;">Connect</button>
+            </div>
+
+            <div class="feed-post glass-pop" style="border-color: #555; transform: rotate(-0.5deg);">
+                <div class="post-content" style="font-style: italic; color: #555; text-align: center;">
+                    "Connecting student builders with complementary skills."
+                </div>
+            </div>
+
+        </div>
+
+        <div class="widgets">
+            <div class="widget-panel">
+                <h3 style="font-family: var(--font-sketch); margin-top: 0;">Trending Tags</h3>
+                <div style="margin-top: 15px;">
+                    <span class="tag">#AI</span>
+                    <span class="tag">#GreenTech</span>
+                    <span class="tag">#Web3</span>
+                    <span class="tag">#CampusHack</span>
+                    <span class="tag">#DesignSystem</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html> -->
+
+
+
+<!-- option 2: -->
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy: Premium Sketch-Morphism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* 1. ELEVATED COLOR PALETTE */
+            --bg: #fdfbf7;           /* Warm Alabaster base */
+            --paper: #ffffff;        /* Pure white for cards */
+            --ink: #1a1a1b;          /* Deep Charcoal for sketch lines */
+            
+            /* Neumorphic Softness (Warm Shadows) */
+            --shadow-out: 12px 12px 24px #e5e2dd, 
+                          -12px -12px 24px #ffffff;
+            --shadow-in: inset 4px 4px 8px #e5e2dd, 
+                         inset -4px -4px 8px #ffffff;
+            
+            /* High-End Glass Accents */
+            --accent-main: #4f46e5;  /* Electric Indigo */
+            --accent-soft: #f59e0b;  /* Amber / Gold */
+            --glass-blue: rgba(79, 70, 229, 0.08);
+            --glass-border: rgba(26, 26, 27, 0.1);
+
+            /* Fonts */
+            --font-clean: 'Plus Jakarta Sans', sans-serif;
+            --font-sketch: 'Architects Daughter', cursive;
+            
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-clean);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- LAYOUT --- */
+        .app-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 300px;
+            gap: 32px;
+            max-width: 1250px;
+            width: 100%;
+            padding: 100px 20px 40px;
+        }
+
+        /* --- THE HYBRID CARD --- */
+        .card {
+            background-color: var(--paper);
+            box-shadow: var(--shadow-out);
+            border: 2px solid var(--ink);
+            /* The 'Sketch' Wobble */
+            border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+            padding: 24px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        /* The 'Tilt' Element */
+        .sidebar .card { transform: rotate(-1.2deg); }
+        .feed .card { transform: rotate(0.8deg); margin-bottom: 30px; }
+        .widgets .card { transform: rotate(-0.5deg); }
+
+        .card:hover {
+            transform: rotate(0deg) translateY(-8px);
+            box-shadow: 20px 20px 40px #e5e2dd, -20px -20px 40px #ffffff;
+        }
+
+        /* --- GLASS & NEUMORPHIC DETAILS --- */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; height: 75px;
+            background: rgba(253, 251, 247, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--ink);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 100;
+        }
+
+        .avatar-circle {
+            width: 60px; height: 60px;
+            background: var(--bg);
+            box-shadow: var(--shadow-in); /* Soft Neumorphic hole */
+            border: 2px solid var(--ink);
+            border-radius: 50% 45% 52% 48%; /* Sketched circle */
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-sketch); font-weight: bold; font-size: 1.4rem;
+        }
+
+        /* --- UI ELEMENTS --- */
+        .btn-primary {
+            background: var(--accent-main);
+            color: white;
+            border: 2px solid var(--ink);
+            padding: 12px 24px;
+            font-family: var(--font-sketch);
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0px var(--ink);
+            transition: 0.2s;
+        }
+
+        .btn-primary:active {
+            box-shadow: 0px 0px 0px var(--ink);
+            transform: translate(4px, 4px);
+        }
+
+        .tag {
+            background: var(--glass-blue);
+            border: 1px dashed var(--ink);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-family: var(--font-sketch);
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+
+        .status-dot {
+            height: 10px; width: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            border: 1px solid var(--ink);
+        }
+
+        h1, h2, h3 { font-family: var(--font-sketch); margin: 0; }
+        p { line-height: 1.6; color: #4b5563; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div style="font-family: var(--font-sketch); font-size: 1.8rem;">BuildBuddy.</div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <span style="font-size: 0.9rem; font-weight: 700;">Explore</span>
+            <span style="font-size: 0.9rem; font-weight: 700;">My Teams</span>
+            <button class="btn-primary" style="background: var(--accent-soft); color: var(--ink);">Create +</button>
+        </div>
+    </nav>
+
+    <div class="app-grid">
+        <aside class="sidebar">
+            <div class="card">
+                <div class="avatar-circle" style="margin: 0 auto 15px; color: var(--accent-main);">JS</div>
+                <h3 style="text-align: center;">Jordan Smith</h3>
+                <p style="text-align: center; font-size: 0.85rem; margin-top: 5px;">
+                    <span class="status-dot"></span> Available for Projects
+                </p>
+                <div style="margin: 20px 0; border-top: 1px solid var(--glass-border);"></div>
+                <p style="font-size: 0.8rem;"><strong>Major:</strong> Robotics Eng.</p>
+                <p style="font-size: 0.8rem;"><strong>Skills:</strong> ROS2, C++, Figma</p>
+            </div>
+        </aside>
+
+        <main class="feed">
+            <div class="card">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div class="avatar-circle" style="width: 45px; height: 45px; font-size: 1rem; margin-right: 12px; background: var(--glass-blue);">MK</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">Maya Kaur</h3>
+                        <small style="font-family: var(--font-sketch);">2 hours ago • Project Lead</small>
+                    </div>
+                </div>
+                <h2>Autonomous Trash-Bot 🤖</h2>
+                <p>We're building a small rover to automate recycling pickup in the dorms. Looking for someone who knows their way around <strong>OpenCV</strong> or <strong>Computer Vision</strong>.</p>
+                <div style="margin: 15px 0;">
+                    <span class="tag">#Sustainability</span>
+                    <span class="tag">#Hardware</span>
+                    <span class="tag">#Python</span>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn-primary">Request to Join</button>
+                    <button class="btn-primary" style="background: white; color: var(--ink); box-shadow: 4px 4px 0px var(--ink);">Message</button>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--glass-blue); border-style: dashed;">
+                <p style="text-align: center; font-family: var(--font-sketch);">Searching for more projects...</p>
+            </div>
+        </main>
+
+        <section class="widgets">
+            <div class="card">
+                <h3>Top Buddies</h3>
+                <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="avatar-circle" style="width: 30px; height: 30px; font-size: 0.7rem;">LB</div>
+                        <span style="font-size: 0.9rem;">Liam B. (UI Design)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="avatar-circle" style="width: 30px; height: 30px; font-size: 0.7rem;">TC</div>
+                        <span style="font-size: 0.9rem;">Tasha C. (Backend)</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 20px; font-size: 0.9rem;">Expand Network</button>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html> -->
+
+
+<!-- option 3: -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy | College Creator Vibe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Plus+Jakarta+Sans:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* 1. THE "CHILL PROFESSIONAL" PALETTE */
+            --bg: #f4f3ee;           /* Warm Paper/Canvas */
+            --card-bg: #ffffff;
+            --ink: #2b3a33;          /* Deep Forest Teal (Serious/Professional) */
+            --accent: #e76f51;       /* Muted Terracotta (The "Fun/Varsity" Pop) */
+            --secondary: #a8dadc;    /* Soft Sky (The "Chill" element) */
+            
+            /* Neumorphic Shadows (Warm & Natural) */
+            --soft-shadow: 10px 10px 20px #e0ded7, -10px -10px 20px #ffffff;
+            --pressed: inset 4px 4px 8px #e0ded7, inset -4px -4px 8px #ffffff;
+            
+            /* Fonts */
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-sketch: 'Architects Daughter', cursive;
+
+            --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-main);
+            margin: 0;
+            padding-top: 80px;
+        }
+
+        /* --- NAVIGATION (Glassmorphism) --- */
+        .nav {
+            position: fixed; top: 0; width: 100%; height: 70px;
+            background: rgba(244, 243, 238, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid var(--ink);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+
+        /* --- LAYOUT --- */
+        .container {
+            display: grid;
+            grid-template-columns: 260px 1fr 280px;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- THE CARD (Sketch + Neumorphic + Tilt) --- */
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--ink);
+            box-shadow: var(--soft-shadow);
+            border-radius: 12px 40px 12px 40px / 40px 12px 40px 12px; /* Sketched/Organic shape */
+            padding: 24px;
+            transition: var(--transition);
+            position: relative;
+            transform: rotate(-0.5deg);
+        }
+
+        .card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 15px 15px 30px #dcdbd3;
+        }
+
+        /* --- UI ELEMENTS --- */
+        .avatar-wrap {
+            width: 55px; height: 55px;
+            background: var(--secondary);
+            border: 2px solid var(--ink);
+            border-radius: 50% 40% 50% 45%;
+            box-shadow: var(--pressed);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-sketch); font-weight: bold;
+        }
+
+        .btn {
+            font-family: var(--font-display);
+            font-weight: 700;
+            padding: 10px 20px;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .btn-main {
+            background: var(--accent);
+            color: white;
+            box-shadow: 4px 4px 0px var(--ink);
+        }
+
+        .btn-main:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--ink);
+        }
+
+        .btn-main:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+
+        .tag {
+            font-family: var(--font-sketch);
+            background: var(--secondary);
+            color: var(--ink);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid var(--ink);
+            margin-right: 5px;
+        }
+
+        /* --- CONTENT --- */
+        .post-title { font-family: var(--font-display); font-size: 1.4rem; margin: 10px 0; }
+        .post-meta { font-family: var(--font-sketch); color: #666; font-size: 0.9rem; }
+        .sidebar-item { margin-bottom: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="logo">BUILD BUDDY.</div>
+        <div style="display: flex; gap: 30px; align-items: center;">
+            <a href="#" style="text-decoration:none; color:inherit; font-weight:700; font-size:0.9rem;">The Feed</a>
+            <a href="#" style="text-decoration:none; color:inherit; font-weight:700; font-size:0.9rem;">My Squad</a>
+            <button class="btn btn-main" style="background: var(--ink); color: var(--secondary);">Start Project</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="card" style="transform: rotate(1.2deg);">
+                <div class="avatar-wrap" style="margin: 0 auto 15px;">M</div>
+                <h3 style="text-align: center; margin-bottom: 5px;">Marcus V.</h3>
+                <p style="text-align: center; font-size: 0.8rem; font-family: var(--font-sketch);">Senior | UX Design</p>
+                <div style="border-top: 2px dashed var(--ink); margin: 15px 0;"></div>
+                <div style="font-size: 0.85rem;">
+                    <p>🔥 <strong>4 Active Builds</strong></p>
+                    <p>☕ <strong>Available to chat</strong></p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="feed">
+            <div class="card">
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <div class="avatar-wrap" style="width: 40px; height: 40px; font-size: 0.8rem; background: var(--accent);">D</div>
+                    <div class="post-meta">Devon posted in #ComputerScience</div>
+                </div>
+                <h2 class="post-title">VR Study Rooms for Finals Week</h2>
+                <p>Yo! Thinking of building a chill VR space where we can all hang as avatars and study without the noise. I've got the 3D assets, just need a **Unity Wizard** to help with the multiplayer sync.</p>
+                <div style="margin: 15px 0;">
+                    <span class="tag">#Metaverse</span>
+                    <span class="tag">#ChillStudy</span>
+                    <span class="tag">#Unity</span>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-main">I'm In</button>
+                    <button class="btn" style="background:transparent;">Details</button>
+                </div>
+            </div>
+
+            <div class="card" style="transform: rotate(-0.8deg); background: var(--secondary);">
+                <p style="text-align: center; font-weight: bold; font-family: var(--font-display);">
+                    "Turning late-night coffee talks into actual shipping code."
+                </p>
+            </div>
+        </main>
+
+        <section class="widgets">
+            <div class="card" style="transform: rotate(0.5deg);">
+                <h3 style="font-family: var(--font-display);">What's Poppin'</h3>
+                <ul style="padding-left: 20px; font-size: 0.9rem; line-height: 2;">
+                    <li>#Hackathon2026 🏆</li>
+                    <li>#DesignSprint 🎨</li>
+                    <li>#MidnightCaffeine ☕</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="margin-top: 20px; background: var(--ink); color: white;">
+                <h4 style="margin: 0;">Invite a Buddy</h4>
+                <p style="font-size: 0.8rem; opacity: 0.8;">Get stickers when a friend joins!</p>
+                <button class="btn" style="width: 100%; background: white; color: var(--ink);">Share Link</button>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

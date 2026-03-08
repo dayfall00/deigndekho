@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy - 10 Layouts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f4f1ea; font-family: sans-serif; }
+        /* THE THEME CORE */
+        .brutal-card {
+            background: white;
+            border: 3px solid #000;
+            box-shadow: 6px 6px 0px 0px #000;
+            transition: all 0.1s;
+        }
+        .brutal-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #000;
+        }
+        .brutal-btn {
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px 0px #000;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .brutal-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #000;
+        }
+        .tag {
+            border: 2px solid #000;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="p-10 space-y-24">
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">1. Refined 3-Column Grid</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="brutal-card p-6">
+                <div class="flex justify-between mb-4">
+                    <span class="tag bg-[#ccff00]">RECRUITING</span>
+                    <span class="font-bold">1/10 👤</span>
+                </div>
+                <h3 class="text-xl font-black mb-1">peer to peer</h3>
+                <p class="text-sm mb-4">networking • by aditya</p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="tag bg-white">blockchain</span>
+                    <span class="tag bg-white">python</span>
+                </div>
+                <button class="brutal-btn bg-[#ff6b6b] w-full py-2">Open Build</button>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">2. Horizontal List View</h2>
+        <div class="space-y-4">
+            <div class="brutal-card p-4 flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <div class="h-12 w-12 bg-cyan-400 border-2 border-black flex items-center justify-center font-bold text-xl">P</div>
+                    <div>
+                        <h3 class="font-black text-lg">peer to peer</h3>
+                        <p class="text-xs uppercase font-bold text-gray-500">Networking • aditya</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex gap-2">
+                    <span class="tag">python</span><span class="tag">js</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="font-bold">1/10</span>
+                    <button class="brutal-btn bg-white px-6 py-1">View</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">3. The "Bento" Layout</h2>
+        <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-8 brutal-card bg-orange-400 p-8">
+                <h3 class="text-4xl font-black mb-2">peer to peer</h3>
+                <p class="text-lg mb-6">The main active build you are working on right now.</p>
+                <button class="brutal-btn bg-white px-8 py-3">Continue Building</button>
+            </div>
+            <div class="col-span-4 brutal-card p-4 flex flex-col justify-center items-center">
+                <p class="font-bold text-gray-500">Total Members</p>
+                <p class="text-6xl font-black">1/10</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">4. Sidebar Focus</h2>
+        <div class="flex gap-6 h-[300px]">
+            <div class="w-1/3 space-y-3 overflow-y-auto pr-2">
+                <div class="brutal-card p-3 bg-white border-4 shadow-sm">peer to peer</div>
+                <div class="brutal-card p-3 opacity-50">another build</div>
+            </div>
+            <div class="w-2/3 brutal-card p-8 bg-white relative">
+                <span class="tag bg-green-400 absolute top-4 right-4">ACTIVE</span>
+                <h3 class="text-3xl font-black mb-4">peer to peer</h3>
+                <p class="mb-6 text-gray-600">This layout allows you to click builds on the left and see full details on the right.</p>
+                <div class="flex gap-4">
+                    <button class="brutal-btn bg-cyan-300 px-4 py-2">Edit Project</button>
+                    <button class="brutal-btn bg-white px-4 py-2">Messages</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">5. Kanban Status Columns</h2>
+        <div class="flex gap-6">
+            <div class="flex-1">
+                <h4 class="font-black mb-4 bg-yellow-300 border-2 border-black inline-block px-3">RECRUITING (1)</h4>
+                <div class="brutal-card p-4">
+                    <p class="font-black">peer to peer</p>
+                    <p class="text-xs mt-2">1/10 members joined</p>
+                </div>
+            </div>
+            <div class="flex-1">
+                <h4 class="font-black mb-4 bg-blue-300 border-2 border-black inline-block px-3">BUILDING (0)</h4>
+                <div class="border-2 border-dashed border-gray-400 h-24 rounded-lg"></div>
+            </div>
+            <div class="flex-1">
+                <h4 class="font-black mb-4 bg-green-300 border-2 border-black inline-block px-3">DONE (0)</h4>
+                <div class="border-2 border-dashed border-gray-400 h-24 rounded-lg"></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">6. Masonry Card Feed</h2>
+        <div class="columns-1 md:columns-2 gap-6">
+            <div class="brutal-card p-6 mb-6 inline-block w-full">
+                <h3 class="text-xl font-black mb-2">peer to peer</h3>
+                <p class="text-sm">A deep dive into decentralized networking and python sockets. We need a frontend dev ASAP.</p>
+                <hr class="my-4 border-black border-1">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold">1/10</span>
+                    <button class="brutal-btn bg-white px-3 py-1">Join</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">7. Minimalist Table</h2>
+        <div class="brutal-card overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-black text-white">
+                    <tr>
+                        <th class="p-3">Project</th>
+                        <th class="p-3">Status</th>
+                        <th class="p-3">Members</th>
+                        <th class="p-3">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y-2 divide-black">
+                    <tr>
+                        <td class="p-3 font-bold">peer to peer</td>
+                        <td class="p-3"><span class="tag bg-green-300">Open</span></td>
+                        <td class="p-3">1/10</td>
+                        <td class="p-3"><button class="underline font-black">Edit</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="max-w-md mx-auto">
+        <h2 class="text-2xl font-black mb-6 uppercase text-center">8. Centralized Feed</h2>
+        <div class="brutal-card overflow-hidden">
+            <div class="h-40 bg-purple-400 border-b-4 border-black flex items-center justify-center text-6xl">🌐</div>
+            <div class="p-6 text-center">
+                <h3 class="text-3xl font-black mb-2">peer to peer</h3>
+                <p class="text-gray-600 mb-6">Networking project started by you.</p>
+                <div class="flex justify-around mb-6">
+                    <div><p class="font-black">10</p><p class="text-xs uppercase">Slots</p></div>
+                    <div class="w-[2px] bg-black h-10"></div>
+                    <div><p class="font-black">Python</p><p class="text-xs uppercase">Stack</p></div>
+                </div>
+                <button class="brutal-btn bg-orange-400 w-full py-4 text-xl">Open Build</button>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">9. Stats-Header Layout</h2>
+        <div class="flex gap-4 mb-6">
+            <div class="brutal-card flex-1 p-4 bg-white">
+                <p class="text-xs font-bold uppercase">Total Builds</p>
+                <p class="text-3xl font-black">12</p>
+            </div>
+            <div class="brutal-card flex-1 p-4 bg-white">
+                <p class="text-xs font-bold uppercase">Spots Left</p>
+                <p class="text-3xl font-black text-red-500">9</p>
+            </div>
+            <div class="brutal-card flex-1 p-4 bg-white">
+                <p class="text-xs font-bold uppercase">Invitations</p>
+                <p class="text-3xl font-black text-blue-500">3</p>
+            </div>
+        </div>
+        <div class="brutal-card p-6 flex justify-between items-center bg-white">
+            <p class="font-black text-xl">peer to peer</p>
+            <button class="brutal-btn bg-white px-6 py-2">Manage</button>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl font-black mb-6 uppercase">10. The Developer "Terminal"</h2>
+        <div class="bg-black text-[#ccff00] p-6 border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] font-mono">
+            <div class="mb-4 text-white opacity-50">// BUILD_BUDDY_OS v1.0.4</div>
+            <div class="space-y-2">
+                <p><span class="text-white">root@buddy:</span>~# list-projects</p>
+                <div class="pl-4 border-l-2 border-[#ccff00] py-2">
+                    <p class="font-bold text-white">[001] PEER_TO_PEER</p>
+                    <p>STATUS: RECRUITING</p>
+                    <p>MEMBERS: 1/10</p>
+                    <p>LANG: PYTHON, JS</p>
+                    <button class="mt-2 bg-[#ccff00] text-black px-4 py-1 font-bold">EXEC OPEN()</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

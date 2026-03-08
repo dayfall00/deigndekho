@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildBuddy Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- BUILD BUDDY THEME STYLES --- */
+        :root {
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-primary: #000000;
+            --text-secondary: #555555;
+            --accent-orange: #FF6B00;
+            --border-color: #000000;
+            --shadow-offset: 4px;
+            --border-width: 2px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            /* Soft Isometric Grid Pattern */
+            background-image:
+                linear-gradient(30deg, #e0e0e0 1px, transparent 1px),
+                linear-gradient(150deg, #e0e0e0 1px, transparent 1px);
+            background-size: 40px 40px;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4 { font-weight: 900; letter-spacing: -0.5px; margin-top: 0; }
+        p { line-height: 1.5; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .text-secondary { color: var(--text-secondary); }
+        .font-bold { font-weight: 700; }
+
+        /* Layout Utilities */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-8 { gap: 8px; }
+        .gap-12 { gap: 12px; }
+        .gap-16 { gap: 16px; }
+        .gap-24 { gap: 24px; }
+        .mb-16 { margin-bottom: 16px; }
+        .mt-16 { margin-top: 16px; }
+        .p-16 { padding: 16px; }
+        .p-24 { padding: 24px; }
+        .w-full { width: 100%; }
+
+        /* COMPONENT: Card */
+        .bb-card {
+            background: var(--card-bg);
+            border: var(--border-width) solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);
+            transition: all 0.2s ease;
+        }
+        .bb-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0px var(--border-color);
+        }
+
+        /* COMPONENT: Buttons */
+        .btn {
+            border: var(--border-width) solid var(--border-color);
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            white-space: nowrap;
+        }
+        .btn:active { transform: translate(2px, 2px); box-shadow: none !important; }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 16px;
+            box-shadow: 3px 3px 0px var(--border-color);
+        }
+        .btn-primary:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--border-color); }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        .btn-secondary:hover { background: #f0f0f0; }
+        .btn-secondary.small { padding: 4px 12px; font-size: 12px; }
+
+        /* COMPONENT: Chips & Tags */
+        .chip {
+            background: var(--card-bg);
+            border: var(--border-width) solid var(--border-color);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .chip.active { background: var(--accent-orange); color: white; }
+
+        .tech-tag {
+            background: #F0F0F0;
+            border: var(--border-width) solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .tech-tag.small { padding: 2px 8px; font-size: 11px; }
+
+        /* COMPONENT: Avatars */
+        .avatar {
+            background: #ddd;
+            border: var(--border-width) solid var(--border-color);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .avatar.large { width: 48px; height: 48px; }
+        .avatar.small { width: 40px; height: 40px; }
+
+        /* COMPONENT: Inputs */
+        .bb-input-group {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border: var(--border-width) solid var(--border-color);
+            border-radius: 12px;
+        }
+        .bb-input-group input {
+            border: none;
+            background: transparent;
+            flex: 1;
+            font-weight: 700;
+            outline: none;
+            font-family: inherit;
+            margin-left: 8px;
+        }
+
+        /* COMPONENT: Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 64px; height: 64px;
+            background: var(--accent-orange);
+            border: 3px solid var(--border-color);
+            border-radius: 50%;
+            box-shadow: 4px 4px 0px var(--border-color);
+            color: white;
+            font-size: 36px; font-weight: 900;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 100;
+        }
+        .fab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color); }
+
+        /* Utilities */
+        .scroll-x { overflow-x: auto; padding-bottom: 4px; }
+        /* Hide scrollbars */
+        .scroll-x::-webkit-scrollbar { display: none; }
+
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 1200px; margin: 0 auto;">
+
+        <div class="bb-card p-24 flex items-center justify-between mb-16" style="gap: 24px;">
+            <div style="flex: 2;">
+                <h1 style="font-size: 28px; margin-bottom: 8px;">Hey Alex, ready to build? 🚀</h1>
+                <p class="text-secondary" style="margin: 0;">Got a new idea? Assemble your dream team today.</p>
+            </div>
+            <div class="bb-input-group" style="flex: 3;">
+                <span style="font-size: 20px;">✨</span>
+                <input type="text" placeholder="Quick start: e.g., 'AI Chatbot using Python'...">
+                <div class="flex gap-8">
+                     <button class="btn btn-secondary small">Stacks +</button>
+                     <button class="btn btn-secondary small">Roles +</button>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="flex-shrink: 0;">Create Project</button>
+        </div>
+
+
+        <div style="display: grid; grid-template-columns: 280px minmax(500px, 1fr) 320px; gap: 24px; align-items: start;">
+
+            <div class="flex flex-col gap-24">
+
+                <div class="bb-card p-16">
+                    <h4>⚡ Your Active Projects</h4>
+                    <div class="flex flex-col gap-12 mt-16">
+                        <div style="border: 2px solid black; padding: 12px; border-radius: 12px; background: #FFF;">
+                            <div class="font-bold">Project Hydra 🐍</div>
+                            <div class="text-xs text-secondary flex justify-between" style="margin-top: 4px;">
+                                <span>Status: Building</span>
+                                <span>👽 3/5 Members</span>
+                            </div>
+                            <div style="height: 8px; background: #eee; border-radius: 4px; margin-top: 8px; border: 2px solid black; overflow: hidden;">
+                                <div style="width: 60%; background: var(--accent-orange); height: 100%;"></div>
+                            </div>
+                        </div>
+                        <div style="border: 2px solid black; padding: 12px; border-radius: 12px; background: #FFF;">
+                            <div class="font-bold">Portfolio V3</div>
+                            <div class="text-xs text-secondary flex justify-between" style="margin-top: 4px;">
+                                <span>Status: Planning</span>
+                                <span>👤 Solo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bb-card p-16">
+                    <h4>🔖 Saved For Later</h4>
+                    <div class="flex flex-col gap-12 mt-16">
+                        <div class="flex items-center gap-12">
+                            <div style="width: 36px; height: 36px; background: var(--accent-orange); border: 2px solid black; border-radius: 8px;"></div>
+                            <div>
+                                <div class="font-bold text-sm">EcoTracker App</div>
+                                <div class="text-xs text-secondary">Flutter • Need UX</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12">
+                            <div style="width: 36px; height: 36px; background: #555; border: 2px solid black; border-radius: 8px;"></div>
+                            <div>
+                                <div class="font-bold text-sm">Unity Assets Pack</div>
+                                <div class="text-xs text-secondary">C# • Need 3D Artist</div>
+                            </div>
+                        </div>
+                    </div>
+                     <button class="btn btn-secondary w-full mt-16">View All Saved</button>
+                </div>
+            </div>
+
+
+            <div class="flex flex-col gap-24">
+
+                <div class="flex gap-12 scroll-x">
+                    <button class="chip active">🔥 Recommended</button>
+                    <button class="chip">Newest</button>
+                    <button class="chip">Recruiting Now</button>
+                    <button class="chip">Remote-First</button>
+                    <button class="chip">React</button>
+                    <button class="chip">Python</button>
+                </div>
+
+                <div class="bb-card p-24">
+                    <div class="flex justify-between items-start">
+                        <div class="flex gap-16">
+                            <div class="avatar large"></div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 22px;">CryptoWallet Browser Ext.</h3>
+                                <span class="text-sm text-secondary">Posted by Leo K. • 2h ago</span>
+                            </div>
+                        </div>
+                        <button style="background: none; border: none; font-size: 24px; cursor: pointer;">🔖</button>
+                    </div>
+                    <p class="mt-16 mb-16">Building a non-custodial wallet extension focused on UX for newcomers to DeFi. We have the backend sorted, need a frontend wizard to make it shine. ✨</p>
+                    
+                    <div class="flex gap-8 mb-16" style="flex-wrap: wrap;">
+                        <span class="tech-tag">ReactJS</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Web3.js</span>
+                        <span class="tech-tag">Solidity</span>
+                    </div>
+
+                    <div class="p-16 flex justify-between items-center" style="background: #f0f0f0; border: 2px solid black; border-radius: 12px;">
+                        <div class="flex gap-12 items-center">
+                            <div style="font-size: 24px;">🧙‍♂️</div>
+                            <div>
+                                <div class="font-bold">Roles Needed:</div>
+                                <div>Senior Frontend Dev (React)</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="padding: 10px 20px;">Apply to Join</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="mb-16">📈 Trending This Week</h4>
+                    <div class="flex gap-16 scroll-x" style="padding: 4px;">
+                        <div class="bb-card p-16" style="min-width: 220px;">
+                             <div class="font-bold" style="font-size: 18px;">OpenSource CRM</div>
+                             <div class="font-bold" style="color: var(--accent-orange);">+45 interactions</div>
+                             <p class="text-sm text-secondary">PHP/Laravel</p>
+                        </div>
+                        <div class="bb-card p-16" style="min-width: 220px;">
+                             <div class="font-bold" style="font-size: 18px;">Indie Game "Void"</div>
+                             <div class="font-bold" style="color: var(--accent-orange);">🔥 Hot recruiter</div>
+                             <p class="text-sm text-secondary">Godot Engine</p>
+                        </div>
+                         <div class="bb-card p-16" style="min-width: 220px;">
+                             <div class="font-bold" style="font-size: 18px;">LocalAI Wrapper</div>
+                             <div class="font-bold" style="color: var(--accent-orange);">12 new members</div>
+                             <p class="text-sm text-secondary">Python/Rust</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bb-card p-24">
+                    <div class="flex justify-between items-start">
+                        <div class="flex gap-16">
+                            <div class="avatar large" style="background: var(--accent-orange);"></div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 22px;">Sustainable Fashion Marketplace</h3>
+                                <span class="text-sm text-secondary">Posted by Maria S. • 5h ago</span>
+                            </div>
+                        </div>
+                        <button style="background: none; border: none; font-size: 24px; cursor: pointer;">🔖</button>
+                    </div>
+                    <p class="mt-16 mb-16">Creating a P2P marketplace for upcycled clothing. Looking for a full-stack dev and a UI/UX designer who cares about sustainability. 🌱</p>
+                    
+                    <div class="flex gap-8 mb-16" style="flex-wrap: wrap;">
+                        <span class="tech-tag">MERN Stack</span>
+                        <span class="tech-tag">Figma</span>
+                        <span class="tech-tag">Stripe API</span>
+                    </div>
+
+                    <div class="p-16 flex justify-between items-center" style="background: #f0f0f0; border: 2px solid black; border-radius: 12px;">
+                        <div class="flex gap-12 items-center">
+                            <div style="font-size: 24px;">🎨💻</div>
+                            <div>
+                                <div class="font-bold">Roles Needed:</div>
+                                <div>Full Stack Dev, UI/UX Designer</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="padding: 10px 20px;">Apply to Join</button>
+                    </div>
+                </div>
+                
+                <div class="mt-16">
+                     <h4 class="mb-16">🧭 Explore Categories</h4>
+                     <div class="flex gap-16 scroll-x">
+                         <div class="bb-card p-16" style="min-width: 180px; height: 100px; background: var(--accent-orange); color: white; display: flex; align-items: end;">
+                             <span class="font-bold" style="font-size: 20px;">Web3 & Blockchain</span>
+                         </div>
+                         <div class="bb-card p-16" style="min-width: 180px; height: 100px; display: flex; align-items: end;">
+                             <span class="font-bold" style="font-size: 20px;">AI & Machine Learning</span>
+                         </div>
+                         <div class="bb-card p-16" style="min-width: 180px; height: 100px; display: flex; align-items: end;">
+                             <span class="font-bold" style="font-size: 20px;">Game Dev</span>
+                         </div>
+                     </div>
+                </div>
+
+            </div>
+
+
+            <div class="flex flex-col gap-24">
+
+                <div class="bb-card p-16" style="background: #FFF0E6;">
+                    <h4>🔔 Activity</h4>
+                    <div class="flex flex-col gap-16 mt-16">
+                        <div class="flex gap-12 items-center" style="border-bottom: 2px solid #eee; padding-bottom: 8px;">
+                            <div style="font-size: 20px;">👋</div>
+                            <div class="text-sm"><strong>Sarah J.</strong> requested to join <strong>Project Hydra</strong>. <br><a href="#" style="color: var(--accent-orange); font-weight: 700; text-decoration: none;">Review Request</a></div>
+                        </div>
+                         <div class="flex gap-12 items-center" style="border-bottom: 2px solid #eee; padding-bottom: 8px;">
+                            <div style="font-size: 20px;">✅</div>
+                            <div class="text-sm"><strong>Mark D.</strong> approved your PR on <strong>Portfolio V3</strong>.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bb-card p-16">
+                    <h4>🎯 Matching Your Skills</h4>
+                    <p class="text-xs text-secondary mb-16">Based on: Javascript, UI Design</p>
+                    
+                    <div style="border: 2px solid black; border-radius: 12px; padding: 12px; margin-bottom: 12px;">
+                        <div class="font-bold">DataViz Dashboard</div>
+                        <div class="text-sm" style="margin: 8px 0;">Looking for a frontend dev proficient in D3.js or Chart.js.</div>
+                        <div class="flex gap-4">
+                            <span class="tech-tag small">JS</span>
+                            <span class="tech-tag small">D3.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bb-card p-16">
+                    <h4>🤝 Potential Teammates</h4>
+                    <div class="flex flex-col gap-16 mt-16">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-12">
+                                 <div class="avatar small"></div>
+                                 <div>
+                                     <div class="font-bold">Jenna M.</div>
+                                     <div class="text-xs text-secondary">UX/UI Designer</div>
+                                 </div>
+                            </div>
+                            <button class="btn btn-secondary small">Connect</button>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-12">
+                                 <div class="avatar small" style="background: var(--accent-orange);"></div>
+                                 <div>
+                                     <div class="font-bold">David C.</div>
+                                     <div class="text-xs text-secondary">Backend (Go/Node)</div>
+                                 </div>
+                            </div>
+                            <button class="btn btn-secondary small">Connect</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary w-full mt-16">Find More Builders</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <button class="fab">+</button>
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Design Directions - 12 Options (21-32)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bangers&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;1,700&family=DM+Sans:wght@400;700&family=Inter:wght@300;400;700&family=Josefin+Sans:wght@700&family=MedievalSharp&family=Noto+Serif+JP:wght@400;700&family=Outfit:wght@400;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,900;1,400&family=Righteous&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- BASE THEME (Option 21: Modern SaaS Clean) --- */
+        :root {
+            --bg-color: #FFFFFF;
+            --bg-pattern: none;
+            --text-primary: #111827;
+            --text-secondary: #6B7280;
+            --accent-primary: #3B82F6; /* Bright Blue */
+            --accent-secondary: #10B981; /* Teal/Green */
+            --font-headings: 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --heading-weight: 700;
+            --heading-style: normal;
+            --heading-transform: none;
+            --card-bg: #FFFFFF;
+            --card-border: 1px solid #E5E7EB;
+            --card-radius: 12px;
+            /* Subtle, multi-layered colored shadow */
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 20px 25px -5px rgba(59, 130, 246, 0.1);
+            --button-bg: #111827;
+            --button-text: #FFFFFF;
+            --button-radius: 8px;
+            --button-border: none;
+            --button-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --button-transform: translateY(0);
+        }
+
+        /* === Option 22: Web 2.0 Gloss (Nostalgia) === */
+        body.theme-web20 {
+            --bg-color: #E0E8F5;
+            --bg-pattern: repeating-linear-gradient(45deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 2px, transparent 2px, transparent 10px);
+            --text-primary: #003366;
+            --text-secondary: #557799;
+            --accent-primary: #0099FF;
+            --font-headings: 'Trebuchet MS', Arial, sans-serif;
+            --font-body: Arial, sans-serif;
+            --heading-weight: 700;
+            --card-bg: #FFFFFF;
+            --card-border: 2px solid #FFFFFF;
+            --card-radius: 10px;
+            /* Glossy reflection shadow below card */
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
+            /* Glossy Button Gradient */
+            --button-bg: linear-gradient(to bottom, #54b3ff 0%, #0074d9 50%, #004b8d 100%);
+            --button-text: #FFFFFF;
+            --button-radius: 20px; /* Pill shape */
+            --button-border: 1px solid #004b8d;
+            --button-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        /* === Option 23: The Artisan's Workshop (Organic/Craft) === */
+        body.theme-artisan {
+            --bg-color: #F4EBD3; /* Cream paper */
+            /* Woodgrain SVG pattern */
+            --bg-pattern: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.05' numOctaves='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='15' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect width='200' height='200' fill='%23D4C4A8'/%3E%3Crect width='200' height='200' fill='%238C6E4C' filter='url(%23a)' opacity='.3'/%3E%3C/svg%3E");
+            --text-primary: #4A3B2A; /* Dark brown */
+            --text-secondary: #7D6A52;
+            --accent-primary: #C45B3F; /* Terracotta/Leather */
+            --font-headings: 'Cormorant Garamond', serif;
+            --font-body: 'Noto Serif JP', serif;
+            --heading-weight: 700;
+            --heading-style: italic;
+            --card-bg: #FFFCEB; /* Textured paper */
+            --card-border: 2px solid #C45B3F;
+            --card-radius: 4px;
+            /* Soft, warm shadow */
+            --card-shadow: 4px 4px 0 rgba(196, 91, 63, 0.2);
+            --button-bg: #C45B3F;
+            --button-text: #FFFCEB;
+            --button-radius: 4px;
+            --button-border: 2px solid #8F4029;
+            --button-shadow: 2px 2px 0 #8F4029;
+        }
+
+        /* === Option 24: Editorial Avant-Garde (High Fashion) === */
+        body.theme-editorial {
+            --bg-color: #F8F8F8;
+            --bg-pattern: none;
+            --text-primary: #000000;
+            --text-secondary: #444444;
+            --accent-primary: #FF0000; /* Stark Red */
+            --font-headings: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --heading-weight: 900;
+            --heading-style: italic;
+            --heading-transform: lowercase;
+            --card-bg: transparent;
+            /* Thin black lines, overlapping look */
+            --card-border: 1px solid #000000;
+            --card-radius: 0px;
+            --card-shadow: 15px 15px 0 rgba(240, 240, 240, 0.9);
+            --button-bg: #000000;
+            --button-text: #FFFFFF;
+            --button-radius: 0px;
+            --button-border: none;
+            --button-shadow: none;
+        }
+        /* Overlap effect for editorial */
+        body.theme-editorial .card { margin-left: -20px; background: white; }
+        body.theme-editorial .card:first-child { margin-left: 0; }
+
+        /* === Option 25: Comic Panel (Pop Art) === */
+        body.theme-comic {
+            --bg-color: #ffd900; /* Yellow */
+            /* Half-tone dot pattern */
+            --bg-pattern: radial-gradient(circle, #ff4d4d 20%, transparent 20%), radial-gradient(circle, #ff4d4d 20%, transparent 20%);
+            background-size: 10px 10px; background-position: 0 0, 5px 5px;
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --accent-primary: #000000;
+            --font-headings: 'Bangers', cursive;
+            --font-body: 'Comic Sans MS', 'Comic Sans', cursive; /* Fallback is intentional */
+            --heading-weight: 400;
+            --heading-transform: uppercase;
+            --card-bg: #FFFFFF;
+            /* Thick irregular borders */
+            --card-border: 4px solid #000000;
+            --card-radius: 0px;
+            --card-shadow: 8px 8px 0 #000000;
+            --button-bg: #FF4D4D; /* Red */
+            --button-text: #000000;
+            --button-radius: 0px;
+            --button-border: 4px solid #000000;
+            --button-shadow: 6px 6px 0 #000000;
+            --button-transform: rotate(-2deg);
+        }
+
+        /* === Option 26: Dreamcore Haze (Soft/Pastel) === */
+        body.theme-dreamcore {
+            --bg-color: #E0C3FC;
+            /* blurred pastel blobs background */
+            --bg-pattern: radial-gradient(at 12% 86%, rgba(142, 197, 252, 0.7) 0px, transparent 50%), radial-gradient(at 87% 19%, rgba(224, 195, 252, 0.7) 0px, transparent 50%), radial-gradient(at 48% 58%, rgba(243, 231, 233, 1) 0px, transparent 50%);
+            --text-primary: #5A4A6A;
+            --text-secondary: #8A7A9A;
+            --accent-primary: #A3D5FF;
+            --font-headings: 'Varela Round', sans-serif;
+            --font-body: 'Varela Round', sans-serif;
+            --heading-weight: 400;
+            --card-bg: rgba(255, 255, 255, 0.25);
+            --card-border: 2px solid rgba(255, 255, 255, 0.4);
+            --card-radius: 30px;
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            --card-backdrop: blur(20px) saturate(150%);
+            --button-bg: linear-gradient(135deg, #A3D5FF, #E0C3FC);
+            --button-text: #FFFFFF;
+            --button-radius: 50px;
+            --button-border: none;
+            --button-shadow: 0 5px 15px rgba(163, 213, 255, 0.5);
+        }
+
+        /* === Option 27: Arcane Glyphs (Fantasy UI) === */
+        body.theme-arcane {
+            --bg-color: #120721; /* Deep dark purple */
+            /* Subtle glowing runes pattern */
+            --bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 10 L40 30 L20 30 Z M10 40 L50 40' stroke='%239C27B0' stroke-width='1' fill='none' opacity='0.2'/%3E%3C/svg%3E");
+            --text-primary: #E2D1F5;
+            --text-secondary: #9D8DB5;
+            --accent-primary: #D500F9; /* Neon Purple */
+            --font-headings: 'Cinzel Decorative', serif;
+            --font-body: 'Philosopher', serif;
+            --heading-weight: 700;
+            --card-bg: rgba(38, 17, 59, 0.8);
+            /* Glowing border */
+            --card-border: 2px solid #D500F9;
+            --card-radius: 8px;
+            --card-shadow: 0 0 20px rgba(213, 0, 249, 0.3), inset 0 0 20px rgba(213, 0, 249, 0.1);
+            --card-backdrop: blur(5px);
+            --button-bg: rgba(88, 23, 143, 0.8);
+            --button-text: #E2D1F5;
+            --button-radius: 4px;
+            --button-border: 2px solid #D500F9;
+            --button-shadow: 0 0 15px rgba(213, 0, 249, 0.6);
+        }
+        /* Fancy border corners for arcane */
+        body.theme-arcane .card::after { content: '❖'; position: absolute; bottom: 5px; right: 5px; color: var(--accent-primary); font-size: 1.5rem; opacity: 0.7;}
+
+        /* === Option 28: Denim & Stitches (Textured) === */
+        body.theme-denim {
+            --bg-color: #36537B;
+            /* Denim Texture */
+            --bg-pattern: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%232c4363'/%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
+            --text-primary: #F0F0F0;
+            --text-secondary: #B0C0D0;
+            --accent-primary: #E6A749; /* Orange Stitching thread color */
+            --font-headings: 'Alfa Slab One', cursive;
+            --font-body: 'Inter', sans-serif;
+            --heading-weight: 400;
+            --card-bg: #426391;
+            /* Dashed orange border simulating stitching */
+            --card-border: 2px dashed #E6A749;
+            --card-radius: 8px;
+            --card-shadow: 4px 4px 10px rgba(0,0,0,0.3);
+            --button-bg: #8B4513; /* Leather patch color */
+            --button-text: #FFFFFF;
+            --button-radius: 4px;
+            --button-border: 2px dashed #E6A749;
+            --button-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+        }
+
+        /* === Option 29: Isometric Voxel (3D Pixel) === */
+        body.theme-voxel {
+            --bg-color: #E5E5E5;
+            /* Isometric grid pattern */
+            --bg-pattern: repeating-linear-gradient(30deg, #D0D0D0 0px, #D0D0D0 1px, transparent 1px, transparent 20px), repeating-linear-gradient(-30deg, #D0D0D0 0px, #D0D0D0 1px, transparent 1px, transparent 20px);
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --accent-primary: #FF5722; /* Voxel Orange */
+            --font-headings: 'Righteous', cursive;
+            --font-body: 'Space Grotesk', sans-serif;
+            --heading-weight: 400;
+            --card-bg: #FFFFFF;
+            /* Thick borders to simulate 3D edges */
+            --card-border: 3px solid #333333;
+            --card-radius: 4px;
+            /* Hard 3D shadow */
+            --card-shadow: 8px 8px 0 #999999, 8px 8px 0 3px #333333;
+            --button-bg: #FF5722;
+            --button-text: #FFFFFF;
+            --button-radius: 4px;
+            --button-border: 3px solid #333333;
+            --button-shadow: 4px 4px 0 #BF360C, 4px 4px 0 3px #333333;
+            --button-transform: translateY(-2px);
+        }
+
+        /* === Option 30: Ukiyo-e Wave (Japanese Print) === */
+        body.theme-ukiyoe {
+            --bg-color: #F4ECD8; /* Rice paper */
+            /* Traditional wave pattern */
+            --bg-pattern: url("data:image/svg+xml,%3Csvg width='100' height='50' viewBox='0 0 100 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 25 C 20 10, 40 40, 60 25 C 80 10, 100 40, 120 25' stroke='%232B4C7E' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+            --text-primary: #1C2A3A; /* Dark Indigo */
+            --text-secondary: #5A6B7D;
+            --accent-primary: #E76F51; /* Salmon/Coral red */
+            --font-headings: 'Noto Serif JP', serif;
+            --font-body: 'Noto Serif JP', serif;
+            --heading-weight: 700;
+            --card-bg: #FDFBF7;
+            --card-border: 2px solid #2B4C7E;
+            --card-radius: 8px;
+            --card-shadow: 6px 6px 0 #D4AF37; /* Aged Gold shadow */
+            --button-bg: #2B4C7E;
+            --button-text: #F4ECD8;
+            --button-radius: 50px;
+            --button-border: none;
+            --button-shadow: 0 4px 10px rgba(43, 76, 126, 0.3);
+        }
+
+         /* === Option 31: Brutal Mono (Raw Data) === */
+        body.theme-brutalmono {
+            --bg-color: #FFFFFF;
+            --bg-pattern: repeating-linear-gradient(0deg, #000000 0px, #000000 1px, transparent 1px, transparent 10px);
+            --text-primary: #000000;
+            --text-secondary: #000000;
+            --accent-primary: #000000;
+            --font-headings: 'JetBrains Mono', monospace;
+            --font-body: 'JetBrains Mono', monospace;
+            --heading-weight: 700;
+            --heading-transform: uppercase;
+            --card-bg: #FFFFFF;
+            --card-border: 4px solid #000000;
+            --card-radius: 0px;
+            --card-shadow: none;
+            --button-bg: #000000;
+            --button-text: #FFFFFF;
+            --button-radius: 0px;
+            --button-border: 4px solid #000000;
+            --button-shadow: none;
+        }
+        body.theme-brutalmono .card { margin-bottom: -4px; } /* Stacked look */
+        body.theme-brutalmono .btn:hover { background: white; color: black; }
+
+        /* === Option 32: Neumorphic Soft (Plastic) === */
+        body.theme-neumorphic {
+            --bg-color: #E0E5EC;
+            --bg-pattern: none;
+            --text-primary: #4A5568;
+            --text-secondary: #A0AEC0;
+            --accent-primary: #4A5568;
+            --font-headings: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --heading-weight: 700;
+            --card-bg: #E0E5EC; /* Match background */
+            --card-border: none;
+            --card-radius: 24px;
+            /* Classic Neumorphic dual-shadow */
+            --card-shadow: 14px 14px 28px #A3B1C6, -14px -14px 28px #FFFFFF;
+            --button-bg: #E0E5EC;
+            --button-text: #4A5568;
+            --button-radius: 50px;
+            --button-border: none;
+            --button-shadow: 6px 6px 12px #A3B1C6, -6px -6px 12px #FFFFFF;
+            --button-transform: translateY(0);
+        }
+        body.theme-neumorphic .btn:hover {
+             /* "Pressed" state on hover */
+            box-shadow: inset 4px 4px 8px #A3B1C6, inset -4px -4px 8px #FFFFFF;
+        }
+
+
+        /* --- BASE STYLES & LAYOUT --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--bg-pattern);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Card & Button Dynamics */
+        .card {
+            background: var(--card-bg);
+            border: var(--card-border);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: var(--card-backdrop, none);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .btn {
+            display: inline-block; padding: 12px 32px;
+            background: var(--button-bg);
+            color: var(--button-text);
+            text-decoration: none;
+            border-radius: var(--button-radius);
+            border: var(--button-border);
+            box-shadow: var(--button-shadow);
+            font-weight: 700; cursor: pointer;
+            transform: var(--button-transform);
+            transition: all 0.2s ease;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-headings);
+            font-weight: var(--heading-weight);
+            font-style: var(--heading-style);
+            text-transform: var(--heading-transform);
+        }
+
+        /* Switcher UI */
+        .switcher {
+            position: fixed; top: 0; left: 0; right: 0; background: rgba(0,0,0,0.9);
+            padding: 10px 5px; display: flex; overflow-x: auto; justify-content: flex-start; gap: 5px; z-index: 101; border-bottom: 1px solid #333;
+            -ms-overflow-style: none; scrollbar-width: none;
+        }
+        .switcher::-webkit-scrollbar { display: none; }
+        .switcher button {
+            padding: 8px 12px; background: #333; color: #aaa; border: 1px solid #444;
+            cursor: pointer; font-family: sans-serif; font-size: 0.75rem; transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+        }
+        .switcher button:hover { color: white; border-color: #666;}
+        .switcher button.active { background: white; color: black; border-color: white;}
+
+        /* Standard Layout */
+        .container { max-width: 1200px; margin: 80px auto 0; padding: 40px 20px; }
+        .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+        .logo { font-family: var(--font-headings); font-weight: var(--heading-weight); font-size: 1.5rem; }
+        .hero { text-align: center; margin-bottom: 80px; }
+        .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero p { font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .card h3 { margin-bottom: 16px; font-size: 1.5rem; }
+        .card p { color: var(--text-secondary); line-height: 1.6; }
+
+    </style>
+</head>
+<body>
+
+    <div class="switcher">
+        <button onclick="setTheme('saas')" class="active" id="btn-saas">21. Modern SaaS</button>
+        <button onclick="setTheme('web20')" id="btn-web20">22. Web 2.0 Gloss</button>
+        <button onclick="setTheme('artisan')" id="btn-artisan">23. Artisan Workshop</button>
+        <button onclick="setTheme('editorial')" id="btn-editorial">24. Editorial Avant-Garde</button>
+        <button onclick="setTheme('comic')" id="btn-comic">25. Comic Panel</button>
+        <button onclick="setTheme('dreamcore')" id="btn-dreamcore">26. Dreamcore Haze</button>
+        <button onclick="setTheme('arcane')" id="btn-arcane">27. Arcane Glyphs</button>
+        <button onclick="setTheme('denim')" id="btn-denim">28. Denim & Stitches</button>
+        <button onclick="setTheme('voxel')" id="btn-voxel">29. Isometric Voxel</button>
+        <button onclick="setTheme('ukiyoe')" id="btn-ukiyoe">30. Ukiyo-e Wave</button>
+        <button onclick="setTheme('brutalmono')" id="btn-brutalmono">31. Brutal Mono</button>
+        <button onclick="setTheme('neumorphic')" id="btn-neumorphic">32. Neumorphic Soft</button>
+    </div>
+
+    <div class="container">
+        <nav class="nav">
+            <div class="logo">Design Variants.</div>
+            <div style="color: var(--text-secondary)">Menu</div>
+        </nav>
+
+        <section class="hero">
+            <h1>Explore New Dimensions<br>of Digital Aesthetics.</h1>
+            <p>Moving beyond standard interfaces into specialized, artistic, and nostalgic design languages.</p>
+            <a href="#" class="btn">Start Exploring</a>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h3>Concept One</h3>
+                <p>A distinct approach to layout and typography that challenges conventional user interface patterns.</p>
+            </div>
+            <div class="card">
+                <h3>Material & Texture</h3>
+                <p>Focusing on tactile sensations through digital simulation of real-world materials and lighting.</p>
+            </div>
+            <div class="card">
+                <h3>Visual Nostalgia</h3>
+                <p>Drawing inspiration from past eras of art, technology, and media to create emotional connections.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function setTheme(themeName) {
+            // Reset all theme classes
+            document.body.className = '';
+            // Update buttons
+            document.querySelectorAll('.switcher button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + themeName).classList.add('active');
+            // Apply new theme (if not base saas)
+            if (themeName !== 'saas') {
+                document.body.classList.add('theme-' + themeName);
+            }
+        }
+    </script>
+</body>
+</html>

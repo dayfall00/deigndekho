@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy | Home Concepts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Plus+Jakarta+Sans:wght@500;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f3ee; --ink: #2b3a33; --accent: #e76f51; --sky: #a8dadc; --paper: #ffffff;
+            --font-main: 'Plus Jakarta Sans', sans-serif; --font-sketch: 'Architects Daughter', cursive;
+            --font-bold: 'Space Grotesk', sans-serif;
+        }
+
+        body { background: var(--bg); color: var(--ink); font-family: var(--font-main); margin: 0; padding-top: 80px; transition: 0.3s; }
+
+        /* --- NAV --- */
+        nav { position: fixed; top: 0; left: 0; right: 0; height: 70px; background: white; border-bottom: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; z-index: 1000; }
+        .logo { font-family: var(--font-bold); font-size: 1.4rem; }
+        .logo span { color: var(--accent); }
+
+        /* --- CONTROLS --- */
+        .picker { position: fixed; bottom: 20px; right: 20px; background: var(--ink); padding: 10px; border-radius: 12px; z-index: 2000; display: grid; gap: 5px; }
+        .picker button { background: transparent; border: 1px solid #444; color: #aaa; padding: 5px 10px; cursor: pointer; border-radius: 4px; font-size: 0.7rem; text-align: left; }
+        .picker button.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+        /* --- THEMES --- */
+        .container { display: grid; max-width: 1200px; margin: 0 auto; padding: 20px; gap: 20px; }
+        
+        /* Default: Social Hub */
+        .theme-social { grid-template-columns: 250px 1fr 280px; }
+        /* Theme: Terminal */
+        .theme-terminal { grid-template-columns: 1fr; max-width: 800px; }
+        /* Theme: Bento */
+        .theme-bento { grid-template-columns: repeat(3, 1fr); }
+        .theme-bento .feed { grid-column: span 2; }
+        /* Theme: Timeline */
+        .theme-timeline { grid-template-columns: 1fr; position: relative; }
+        .theme-timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--ink); dashed; opacity: 0.2; }
+
+        .card { background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0px var(--ink); border-radius: 12px; padding: 20px; transition: 0.2s; }
+        .card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px var(--accent); }
+        .tag { font-family: var(--font-sketch); background: var(--sky); border: 1px solid var(--ink); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-right: 5px; }
+        .btn { font-family: var(--font-bold); background: var(--accent); color: white; border: 2px solid var(--ink); padding: 10px 15px; cursor: pointer; border-radius: 5px; font-size: 0.8rem; }
+
+        .hide { display: none !important; }
+    </style>
+</head>
+<body class="theme-social">
+
+<nav>
+    <div class="logo">BUILD<span>BUDDY</span></div>
+    <div style="display: flex; gap: 30px; font-weight: 800; font-size: 0.9rem;">
+        <span style="color: var(--accent)">Home</span>
+        <span>Explore</span>
+        <span>Inbox</span>
+    </div>
+    <div style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid var(--ink); background: var(--sky);"></div>
+</nav>
+
+<div class="picker">
+    <div style="color: white; font-size: 0.6rem; font-weight: bold;">LAYOUT OPTIONS</div>
+    <button class="active" onclick="set('social', this)">1. Social Hub</button>
+    <button onclick="set('terminal', this)">2. Project Terminal</button>
+    <button onclick="set('bento', this)">3. Bento Home</button>
+    <button onclick="set('timeline', this)">4. Builder Timeline</button>
+    <button onclick="set('incubator', this)">5. Incubator Hub</button>
+</div>
+
+<div id="root" class="container">
+    <aside id="side-left" class="card" style="height: fit-content;">
+        <p style="font-family: var(--font-sketch); color: var(--accent);">// Quick Nav</p>
+        <p><strong>🔥 Trending</strong></p>
+        <p><strong>💾 My Projects</strong></p>
+        <p><strong>🤝 Teams</strong></p>
+    </aside>
+
+    <main class="feed" style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card" style="border-style: dashed; display: flex; gap: 10px; align-items: center;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: #eee; border: 2px solid var(--ink);"></div>
+            <input type="text" placeholder="Pitch an idea..." style="flex: 1; border: none; outline: none; font-family: var(--font-sketch); font-size: 1.1rem; background: transparent;">
+            <button class="btn">+ Build</button>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <strong>@marcus_dev</strong>
+                <span class="tag" style="background: var(--accent); color: white;">Recruiting</span>
+            </div>
+            <h3>Eco-Track: Campus Sustainability Bot</h3>
+            <p>Building a discord bot that tracks dining hall waste. Need someone who knows <strong>Python</strong> and <strong>Discord.py</strong>.</p>
+            <div style="margin: 15px 0;">
+                <span class="tag">#Python</span> <span class="tag">#Sustainability</span>
+            </div>
+            <button class="btn">Apply to Team</button>
+        </div>
+    </main>
+
+    <aside id="side-right" class="card" style="height: fit-content;">
+        <p style="font-family: var(--font-sketch); color: var(--accent);">// Campus Stats</p>
+        <p>🚀 12 New Builds today</p>
+        <p>🛠️ 45 Teams formed</p>
+    </aside>
+</div>
+
+<script>
+    function set(theme, btn) {
+        document.body.className = 'theme-' + theme;
+        document.querySelectorAll('.picker button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Dynamic hiding for Terminal/Timeline
+        if(theme === 'terminal' || theme === 'timeline') {
+            document.getElementById('side-left').classList.add('hide');
+            document.getElementById('side-right').classList.add('hide');
+        } else {
+            document.getElementById('side-left').classList.remove('hide');
+            document.getElementById('side-right').classList.remove('hide');
+        }
+    }
+</script>
+
+</body>
+</html>

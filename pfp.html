@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy | Adi's Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Plus+Jakarta+Sans:wght@500;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #f4f3ee;           /* Warm Alabaster */
+            --ink: #2b3a33;          /* Deep Forest Teal */
+            --accent: #e76f51;       /* Terracotta */
+            --sky: #a8dadc;          /* Soft Sky */
+            --paper: #ffffff;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-sketch: 'Architects Daughter', cursive;
+            --font-bold: 'Space Grotesk', sans-serif;
+            --shadow: 8px 8px 0px var(--ink);
+        }
+
+        body { 
+            background: var(--bg); 
+            color: var(--ink); 
+            font-family: var(--font-main); 
+            margin: 0; 
+            padding: 100px 20px 40px; 
+            background-image: radial-gradient(var(--ink) 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            background-attachment: fixed;
+            opacity: 0.95;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; height: 80px;
+            background: rgba(244, 243, 238, 0.8);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--ink);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 50px; z-index: 1000;
+        }
+
+        .logo { font-family: var(--font-bold); font-size: 1.5rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        /* --- LAYOUT STRUCTURE --- */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- UNIVERSAL CARD STYLING --- */
+        .card {
+            background: var(--paper);
+            border: 2px solid var(--ink);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--accent);
+        }
+
+        /* --- LEFT SIDEBAR (The Human) --- */
+        .sidebar {
+            transform: rotate(-1.5deg);
+            border-radius: 15px 60px 15px 60px;
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .label {
+            font-family: var(--font-sketch);
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .avatar-box {
+            width: 100px; height: 100px;
+            background: var(--sky);
+            border: 2px solid var(--ink);
+            border-radius: 18% 82% 20% 80% / 80% 23% 77% 20%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; font-family: var(--font-sketch);
+            margin-bottom: 20px;
+            box-shadow: inset 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        /* --- RIGHT CONTENT (The Work) --- */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+        }
+
+        .project-area {
+            grid-column: span 2;
+            min-height: 350px;
+            border-radius: 40px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                linear-gradient(var(--bg) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, var(--bg) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+        }
+
+        /* --- BUTTONS & TAGS --- */
+        .btn {
+            font-family: var(--font-bold);
+            padding: 12px 28px;
+            border: 2px solid var(--ink);
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+            box-shadow: 4px 4px 0px var(--ink);
+        }
+
+        .btn-edit {
+            background: var(--sky);
+            color: var(--ink);
+            border-radius: 8px;
+            position: absolute;
+            top: 20px; right: 20px;
+            padding: 8px 15px;
+            font-size: 0.75rem;
+        }
+
+        .tag {
+            font-family: var(--font-sketch);
+            background: var(--bg);
+            border: 1px dashed var(--ink);
+            padding: 5px 12px;
+            border-radius: 4px;
+            margin: 4px;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        /* --- REFINING TEXT --- */
+        h1 { font-family: var(--font-bold); font-size: 2.8rem; margin: 0; letter-spacing: -2px; }
+        h2 { font-family: var(--font-bold); font-size: 1.8rem; margin-top: 0; }
+        .details { font-family: var(--font-sketch); color: #555; margin-bottom: 20px; line-height: 1.4; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BUILD<span>BUDDY</span></div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <button class="btn btn-accent" style="padding: 8px 15px; font-size: 0.8rem;">+ New Project</button>
+            <div style="font-size: 1.4rem; cursor: pointer;">🔔</div>
+            <div style="font-size: 1.4rem; cursor: pointer;">👤</div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        
+        <aside class="card sidebar">
+            <span class="label">// The Human</span>
+            <div class="avatar-box">A</div>
+            <h1>adi</h1>
+            <div class="details">
+                adla@test.com <br>
+                Joined Buddy on 3/7/2026
+            </div>
+            
+            <div style="margin: 25px 0; border-top: 2px dashed var(--ink); opacity: 0.3;"></div>
+            
+            <div style="margin-bottom: 20px;">
+                <p style="margin: 0; font-weight: 800;">Junior • Robotics Eng.</p>
+                <p style="margin: 0; font-size: 0.85rem; opacity: 0.7;">Stanford University</p>
+            </div>
+
+            <p style="font-size: 0.95rem; line-height: 1.6;">
+                <strong>Bio:</strong> I am the builder bob. If it has wheels and a microcontroller, I'm building it.
+            </p>
+
+            <div style="display: flex; gap: 10px; margin-top: 25px;">
+                <button class="tag" style="background: var(--ink); color: white; border-style: solid; cursor: pointer;">LinkedIn ↗</button>
+                <button class="tag" style="background: var(--ink); color: white; border-style: solid; cursor: pointer;">GitHub ↗</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <div class="bento-grid">
+                <section class="card project-area">
+                    <button class="btn-edit">✎ Edit Profile</button>
+                    <span class="label" style="position: absolute; top: 30px; left: 30px;">// My Projects</span>
+                    
+                    <h3 style="font-family: var(--font-sketch); font-size: 1.5rem; color: #777;">Scanning for active builds...</h3>
+                    <p style="margin-bottom: 25px; opacity: 0.6;">You aren't part of any projects yet.</p>
+                    
+                    <button class="btn btn-accent">
+                        <span>🚀</span> Create Project
+                    </button>
+                </section>
+
+                <section class="card" style="transform: rotate(0.5deg);">
+                    <span class="label">// Skills & Stack</span>
+                    <div style="margin-top: 15px;">
+                        <span class="tag">#python</span>
+                        <span class="tag">#c++</span>
+                        <span class="tag">#c</span>
+                        <span class="tag">#java</span>
+                        <span class="tag">#ROS2</span>
+                        <span class="tag">#OpenCV</span>
+                        <span class="tag">#SolidWorks</span>
+                    </div>
+                </section>
+
+                <section class="card" style="transform: rotate(-0.8deg); background: var(--secondary); border-radius: 15px 40px;">
+                    <span class="label" style="color: var(--ink);">// Academic Focus</span>
+                    <p style="margin: 10px 0 0; font-weight: 800; font-size: 1.1rem;">B.S. Robotics Engineering</p>
+                    <p style="font-family: var(--font-sketch); font-size: 0.9rem;">Specializing in Autonomous Systems</p>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Buddy | The New Wave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Plus+Jakarta+Sans:wght@500;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #f4f3ee;           /* Warm Alabaster */
+            --ink: #2b3a33;          /* Deep Forest Teal */
+            --accent: #e76f51;       /* Terracotta */
+            --secondary: #a8dadc;    /* Soft Sky */
+            --white: #ffffff;
+            
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-sketch: 'Architects Daughter', cursive;
+            --font-bold: 'Space Grotesk', sans-serif;
+
+            --sketch-border: 2px solid var(--ink);
+            --sketch-radius: 15px 50px 15px 50px / 50px 15px 50px 15px;
+            --soft-shadow: 8px 8px 0px var(--ink);
+        }
+
+        body { background: var(--bg); color: var(--ink); font-family: var(--font-main); margin: 0; padding: 100px 20px; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container { max-width: 1100px; margin: 0 auto; display: none; gap: 30px; }
+        .active { display: grid; }
+        .card { background: var(--white); border: var(--sketch-border); border-radius: var(--sketch-radius); padding: 25px; transition: 0.3s; position: relative; }
+        .card:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0px var(--ink); }
+        
+        /* --- NAV --- */
+        nav { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border: var(--sketch-border); border-radius: 50px; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+        .switcher { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; background: var(--ink); padding: 10px; border-radius: 50px; z-index: 100; }
+        .s-btn { background: none; border: 1px solid white; color: white; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 12px; }
+        .s-btn.active-btn { background: var(--accent); border-color: var(--accent); }
+
+        /* --- THE DESIGNS --- */
+
+        /* 1. THE "HACKER HUB" (Sidebar Stack) */
+        .hacker-hub { grid-template-columns: 300px 1fr; }
+        
+        /* 2. THE "CANVAS" (Floating Masonry) */
+        .canvas-style { grid-template-columns: repeat(3, 1fr); }
+
+        /* 3. THE "STORYBOARD" (Horizontal Focus) */
+        .storyboard { grid-template-columns: 1fr; }
+
+        /* 4. THE "POD" (Centralized focus) */
+        .pod-style { grid-template-columns: 1fr 1fr; }
+
+        /* 5. THE "COMMAND CENTER" (Tilted Dashboard) */
+        .command { grid-template-columns: 250px 1fr 250px; }
+
+        /* UI ELEMENTS */
+        .avatar { width: 60px; height: 60px; background: var(--secondary); border: var(--sketch-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-sketch); font-size: 1.5rem; }
+        .badge { background: var(--accent); color: white; padding: 5px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; border: 1px solid var(--ink); }
+        .tag { font-family: var(--font-sketch); font-size: 0.9rem; margin-right: 8px; color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div style="font-family: var(--font-bold); font-size: 1.2rem;">BUILD BUDDY</div>
+        <div class="avatar" style="width:40px; height:40px; font-size: 1rem;">AJ</div>
+    </nav>
+
+    <div id="L1" class="container hacker-hub active">
+        <aside class="card">
+            <div class="avatar" style="margin-bottom: 20px;">AJ</div>
+            <h2 style="font-family: var(--font-bold);">Alex Johnson</h2>
+            <p class="tag">@aj_builds</p>
+            <p style="font-size: 0.9rem;">Building the future, one late-night caffeine trip at a time.</p>
+            <div style="margin-top:20px; padding-top:20px; border-top: 1px dashed var(--ink);">
+                <p><strong>Uni:</strong> Stanford</p>
+                <p><strong>Year:</strong> Junior</p>
+            </div>
+        </aside>
+        <main style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="card">
+                <span class="badge">In Progress</span>
+                <h3 style="font-family: var(--font-bold);">Solar-Track IoT</h3>
+                <p>Building a sun-tracking hardware kit. Need a C++ buddy.</p>
+            </div>
+            <div class="card" style="background: var(--secondary); border-style: dotted;">
+                <h3 style="text-align: center; font-family: var(--font-sketch);">+ Add New Project</h3>
+            </div>
+        </main>
+    </div>
+
+    <div id="L2" class="container canvas-style">
+        <div class="card" style="grid-column: span 2;">
+            <h1 style="font-family: var(--font-bold);">The Builder's Bio</h1>
+            <p style="font-size: 1.2rem;">I'm a full-stack dev who loves mechanical keyboards and clean API docs.</p>
+        </div>
+        <div class="card">
+            <h3 style="font-family: var(--font-sketch);">Stack</h3>
+            <span class="tag">#React</span> <span class="tag">#Go</span> <span class="tag">#Figma</span>
+        </div>
+        <div class="card" style="transform: rotate(-2deg); background: var(--accent); color: white;">
+            <h3>Latest Win</h3>
+            <p>Won the local Hackathon! 🏆</p>
+        </div>
+    </div>
+
+    <div class="switcher">
+        <button class="s-btn active-btn" onclick="showL(1)">Hacker Hub</button>
+        <button class="s-btn" onclick="showL(2)">Canvas</button>
+        <button class="s-btn" onclick="showL(3)">Storyboard</button>
+        <button class="s-btn" onclick="showL(4)">The Pod</button>
+        <button class="s-btn" onclick="showL(5)">Command</button>
+    </div>
+
+    <script>
+        function showL(n) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active-btn'));
+            document.getElementById('L' + n).classList.add('active');
+            event.target.classList.add('active-btn');
+        }
+    </script>
+</body>
+</html>
